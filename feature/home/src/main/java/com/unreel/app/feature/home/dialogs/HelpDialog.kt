@@ -16,9 +16,7 @@
  */
 package com.unreel.app.feature.home.dialogs
 
-import android.content.Intent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -50,7 +48,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -58,7 +55,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import androidx.core.net.toUri
 import com.unreel.app.designsystem.component.AutoResizingText
 import com.unreel.app.designsystem.theme.UnreelTheme
 import com.unreel.app.designsystem.tooling.DevicePreviews
@@ -137,21 +133,7 @@ private fun HelpDialogContent(onDismiss: () -> Unit) {
                 description = stringResource(R.string.help_step2_description),
             )
 
-            Spacer(modifier = Modifier.height(10.dp))
-
-            // Step 3
-            HelpStep(
-                stepNumber = "3",
-                title = stringResource(R.string.help_step3_title),
-                description = stringResource(R.string.help_step3_description),
-            )
-
             Spacer(modifier = Modifier.height(12.dp))
-
-            // GitHub Card
-            GitHubCard()
-
-            Spacer(modifier = Modifier.height(6.dp))
 
             // Icons8 Attribution
             Text(
@@ -318,60 +300,6 @@ private fun HelpStep(stepNumber: String, title: String, description: String) {
                     color = MaterialTheme.colorScheme.onSurface,
                 )
             }
-        }
-    }
-}
-
-@Suppress("FunctionNaming")
-@Composable
-private fun GitHubCard() {
-    val context = LocalContext.current
-    val githubUrl = stringResource(R.string.github_url)
-
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable {
-                try {
-                    Timber.i("HelpDialog: open GitHub link")
-                    val intent = Intent(Intent.ACTION_VIEW).apply {
-                        data = githubUrl.toUri()
-                    }
-                    context.startActivity(intent)
-                } catch (e: Exception) {
-                    Timber.e(e, "HelpDialog: failed to open GitHub link")
-                }
-            },
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-        ),
-        shape = MaterialTheme.shapes.large,
-    ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Icon(
-                painter = painterResource(id = R.drawable.ic_github),
-                contentDescription = null,
-                modifier = Modifier.size(24.dp),
-                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            Text(
-                text = stringResource(R.string.visit_github),
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(horizontal = 8.dp),
-                fontSize = 13.sp,
-                fontWeight = FontWeight.Bold,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center,
-            )
-
-            Spacer(modifier = Modifier.width(24.dp))
         }
     }
 }

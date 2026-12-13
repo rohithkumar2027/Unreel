@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Juurdepääsetavuse loa ikoon</string>
     <string name="accessibility_explainer_not_now_button">Mitte praegu</string>
-    <string name="accessibility_explainer_open_source">Meie kood on GitHubis 100\% avatud lähtekoodiga.</string>
     <string name="accessibility_explainer_privacy_note">Unreel kasutab seda luba ainult lühivideote tuvastamiseks ja peatamiseks. Me ei kogu mingeid isikuandmeid.</string>
     <string name="accessibility_explainer_proceed_button">Ava seaded</string>
     <string name="accessibility_explainer_step1">Puuduta allpool \"Ava seaded\", et avada Androidi juurdepääsetavuse seaded</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Vali blokeerimisviis</string>
     <string name="help_step2_description">Kui blokeerimine ei tööta, lülita juurdepääsetavuse teenus välja ja uuesti sisse. Luba ka Unreelil taustal töötada: lülita sisse Autostart (Xiaomi, POCO, Redmi ja sarnased telefonid) ning määra aku kasutuseks \"Piiranguteta\".</string>
     <string name="help_step2_title">Tõrkeotsing</string>
-    <string name="help_step3_description">Ikka on probleeme\? Aitame hea meelega! Kasuta allolevat nuppu, et võtta meiega ühendust meie GitHubi hoidlas.</string>
-    <string name="help_step3_title">Võta ühendust toega</string>
     <string name="icons8_attribution">Ikoonid pakub Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Vaatamisaeg</string>
     <string name="interval_timer_card_break_chip">Blokeeringu pikkus</string>
@@ -106,5 +103,4 @@
     <string name="usage_analytics_day_fri">R</string>
     <string name="usage_analytics_day_sat">L</string>
     <string name="usage_analytics_day_sun">P</string>
-    <string name="visit_github">Külasta GitHubi hoidlat</string>
 </resources>

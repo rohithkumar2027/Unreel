@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Pritaikymo neįgaliesiems leidimo piktograma</string>
     <string name="accessibility_explainer_not_now_button">Ne dabar</string>
-    <string name="accessibility_explainer_open_source">Mūsų kodas GitHub platformoje yra 100\% atvirasis.</string>
     <string name="accessibility_explainer_privacy_note">Unreel naudoja šį leidimą tik trumpiems vaizdo įrašams aptikti ir sustabdyti. Nerenkame jokios asmeninės informacijos.</string>
     <string name="accessibility_explainer_proceed_button">Eiti į nustatymus</string>
     <string name="accessibility_explainer_step1">Palieskite toliau esantį mygtuką \"Eiti į nustatymus\", kad atidarytumėte Android pritaikymo neįgaliesiems nustatymus</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Pasirinkite blokavimo parinktį</string>
     <string name="help_step2_description">Jei blokavimas neveikia, išjunkite ir vėl įjunkite pritaikymo neįgaliesiems paslaugą. Taip pat leiskite Unreel veikti fone: įjunkite Autostart (Xiaomi, POCO, Redmi ir panašiuose telefonuose) ir nustatykite akumuliatoriaus naudojimą į \"Neapribota\".</string>
     <string name="help_step2_title">Trikčių šalinimas</string>
-    <string name="help_step3_description">Vis dar kyla problemų\? Mielai padėsime! Naudokite toliau esantį mygtuką, kad susisiektumėte su mumis mūsų GitHub saugykloje.</string>
-    <string name="help_step3_title">Susisiekti su palaikymo komanda</string>
     <string name="icons8_attribution">Piktogramas pateikė Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Žiūrėjimo laikas</string>
     <string name="interval_timer_card_break_chip">Pertraukos trukmė</string>
@@ -108,5 +105,4 @@
     <string name="usage_analytics_day_fri">Pn</string>
     <string name="usage_analytics_day_sat">Št</string>
     <string name="usage_analytics_day_sun">Sk</string>
-    <string name="visit_github">Apsilankyti GitHub saugykloje</string>
 </resources>

@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Ikon för tillgänglighetsbehörighet</string>
     <string name="accessibility_explainer_not_now_button">Inte nu</string>
-    <string name="accessibility_explainer_open_source">Vår kod är 100\% öppen källkod på GitHub.</string>
     <string name="accessibility_explainer_privacy_note">Unreel använder endast denna behörighet för att upptäcka och stoppa korta videor. Vi samlar inte in någon personlig information.</string>
     <string name="accessibility_explainer_proceed_button">Gå till inställningar</string>
     <string name="accessibility_explainer_step1">Tryck på \"Gå till inställningar\" nedan för att öppna Androids tillgänglighetsinställningar</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Välj ditt blockeringsalternativ</string>
     <string name="help_step2_description">Om blockeringen inte fungerar, inaktivera och aktivera sedan tillgänglighetstjänsten. Tillåt också Unreel att köras i bakgrunden: aktivera Autostart (Xiaomi, POCO, Redmi och liknande telefoner) och ställ in batterianvändningen på \"Obegränsad\".</string>
     <string name="help_step2_title">Felsökning</string>
-    <string name="help_step3_description">Har du fortfarande problem\? Vi är här för att hjälpa till! Använd knappen nedan för att kontakta oss på vårt GitHub-repo.</string>
-    <string name="help_step3_title">Kontakta support</string>
     <string name="icons8_attribution">Ikoner tillhandahålls av Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Tittartid</string>
     <string name="interval_timer_card_break_chip">Blockeringstid</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s-%2$s</string>
     <string name="usage_analytics_timeline_title">Tidslinje</string>
     <string name="usage_analytics_today">Idag</string>
-    <string name="visit_github">Besök GitHub-arkiv</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="one">%1$d session</item>
         <item quantity="other">%1$d sessioner</item>

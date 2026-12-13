@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Ikona e lejes së qasshmërisë</string>
     <string name="accessibility_explainer_not_now_button">Jo tani</string>
-    <string name="accessibility_explainer_open_source">Kodi ynë është 100\% me burim të hapur në GitHub.</string>
     <string name="accessibility_explainer_privacy_note">Unreel e përdor këtë leje vetëm për të zbuluar dhe ndalur videot e shkurtra. Nuk mbledhim asnjë të dhënë personale.</string>
     <string name="accessibility_explainer_proceed_button">Shko te Cilësimet</string>
     <string name="accessibility_explainer_step1">Trokit \"Shko te Cilësimet\" më poshtë për të hapur cilësimet e qasshmërisë në Android</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Zgjidh opsionin e bllokimit</string>
     <string name="help_step2_description">Nëse bllokimi nuk funksionon, çaktivizo dhe pastaj aktivizo shërbimin e qasshmërisë. Gjithashtu, lejo Unreel të funksionojë në sfond: aktivizo Autostart (Xiaomi, POCO, Redmi dhe telefona të ngjashëm) dhe cakto përdorimin e baterisë në \"E pakufizuar\".</string>
     <string name="help_step2_title">Zgjidhja e problemeve</string>
-    <string name="help_step3_description">Ende ke probleme? Jemi këtu për të ndihmuar! Përdor butonin më poshtë për të na kontaktuar në depon tonë në GitHub.</string>
-    <string name="help_step3_title">Kontakto mbështetjen</string>
     <string name="icons8_attribution">Ikonat ofrohen nga Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Koha e shikimit</string>
     <string name="interval_timer_card_break_chip">Gjatësia e pushimit</string>
@@ -106,5 +103,4 @@
     <string name="usage_analytics_day_fri">Pre</string>
     <string name="usage_analytics_day_sat">Sht</string>
     <string name="usage_analytics_day_sun">Die</string>
-    <string name="visit_github">Vizito depon në GitHub</string>
 </resources>

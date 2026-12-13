@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Ikon for tilgjengelegheitsløyve</string>
     <string name="accessibility_explainer_not_now_button">Ikkje no</string>
-    <string name="accessibility_explainer_open_source">Koden vår er 100\% open kjeldekode på GitHub.</string>
     <string name="accessibility_explainer_privacy_note">Unreel brukar berre dette løyvet til å oppdage og stoppe korte videoar. Vi samlar ikkje inn personleg informasjon.</string>
     <string name="accessibility_explainer_proceed_button">Gå til innstillingar</string>
     <string name="accessibility_explainer_step1">Trykk \"Gå til innstillingar\" nedanfor for å opne Android sine tilgjengelegheitsinnstillingar</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Vel blokkeringsalternativ</string>
     <string name="help_step2_description">Viss blokkering ikkje fungerer, deaktiver og aktiver deretter tilgjengelegheitstenesta. Tillat òg Unreel å køyre i bakgrunnen: slå på Autostart (Xiaomi, POCO, Redmi og liknande telefonar), og set batteribruken til \"Ubegrensa\".</string>
     <string name="help_step2_title">Feilsøking</string>
-    <string name="help_step3_description">Har du framleis problem\? Vi er her for å hjelpe! Bruk knappen nedanfor for å kontakte oss på GitHub-repoet vårt.</string>
-    <string name="help_step3_title">Kontakt støtte</string>
     <string name="icons8_attribution">Ikon levert av Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Sjåtid</string>
     <string name="interval_timer_card_break_chip">Blokkeringstid</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s-%2$s</string>
     <string name="usage_analytics_timeline_title">Tidslinje</string>
     <string name="usage_analytics_today">I dag</string>
-    <string name="visit_github">Besøk GitHub-lager</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="one">%1$d økt</item>
         <item quantity="other">%1$d økter</item>

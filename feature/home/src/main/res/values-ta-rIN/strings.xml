@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">அணுகல்தன்மை அனுமதி ஐகான்</string>
     <string name="accessibility_explainer_not_now_button">இப்போது வேண்டாம்</string>
-    <string name="accessibility_explainer_open_source">எங்கள் குறியீடு GitHub இல் 100\% திறந்த மூலமாகும்.</string>
     <string name="accessibility_explainer_privacy_note">குறுகிய வீடியோக்களைக் கண்டறிந்து நிறுத்த மட்டுமே Unreel இந்த அனுமதியைப் பயன்படுத்துகிறது. நாங்கள் எந்த தனிப்பட்ட தகவலையும் சேகரிப்பதில்லை.</string>
     <string name="accessibility_explainer_proceed_button">அமைப்புகளுக்குச் செல்லவும்</string>
     <string name="accessibility_explainer_step1">Android இன் அணுகல்தன்மை அமைப்புகளைத் திறக்க கீழே உள்ள \"அமைப்புகளுக்குச் செல்லவும்\" என்பதைத் தட்டவும்</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">உங்கள் தடுக்கும் விருப்பத்தைத் தேர்வு செய்யவும்</string>
     <string name="help_step2_description">தடுப்பது வேலை செய்யவில்லை என்றால், அணுகல்தன்மை சேவையை முடக்கி பின்னர் இயக்கவும். மேலும் Unreel பின்னணியில் இயங்க அனுமதிக்கவும்: ஆட்டோஸ்டார்ட்டை இயக்கி (Xiaomi, POCO, Redmi மற்றும் இதுபோன்ற ஃபோன்கள்), அதன் பேட்டரி பயன்பாட்டை \"கட்டுப்பாடற்றது\" என அமைக்கவும்.</string>
     <string name="help_step2_title">சிக்கலைத் தீர்த்தல்</string>
-    <string name="help_step3_description">இன்னும் சிக்கல்கள் உள்ளதா\? நாங்கள் உதவ இங்கே இருக்கிறோம்! எங்கள் GitHub repo இல் தொடர்பு கொள்ள கீழே உள்ள பொத்தானைப் பயன்படுத்தவும்.</string>
-    <string name="help_step3_title">ஆதரவைத் தொடர்பு கொள்ளவும்</string>
     <string name="icons8_attribution">Icons8 (icons8.com) வழங்கிய ஐகான்கள்</string>
     <string name="interval_timer_card_allowance_chip">பார்க்கும் நேரம்</string>
     <string name="interval_timer_card_break_chip">தடுப்பு காலம்</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s-%2$s</string>
     <string name="usage_analytics_timeline_title">காலவரிசை</string>
     <string name="usage_analytics_today">இன்று</string>
-    <string name="visit_github">GitHub களஞ்சியத்தைப் பார்வையிடவும்</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="one">%1$d அமர்வு</item>
         <item quantity="other">%1$d அமர்வுகள்</item>

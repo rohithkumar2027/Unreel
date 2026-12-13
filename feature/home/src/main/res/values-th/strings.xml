@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">ไอคอนสิทธิ์การช่วยเหลือพิเศษ</string>
     <string name="accessibility_explainer_not_now_button">ไว้ทีหลัง</string>
-    <string name="accessibility_explainer_open_source">โค้ดของเราเป็นโอเพนซอร์ส 100\% บน GitHub</string>
     <string name="accessibility_explainer_privacy_note">Unreel ใช้สิทธิ์นี้เพื่อตรวจจับและหยุดวิดีโอสั้นเท่านั้น เราไม่เก็บข้อมูลส่วนบุคคลใดๆ</string>
     <string name="accessibility_explainer_proceed_button">ไปที่การตั้งค่า</string>
     <string name="accessibility_explainer_step1">แตะ \"ไปที่การตั้งค่า\" ด้านล่างเพื่อเปิดการตั้งค่าการช่วยเหลือพิเศษของ Android</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">เลือกตัวเลือกการบล็อก</string>
     <string name="help_step2_description">หากการบล็อกไม่ทำงาน ให้ปิดแล้วเปิดบริการการช่วยเหลือพิเศษใหม่ และอนุญาตให้ Unreel ทำงานในเบื้องหลังด้วย: เปิดการเริ่มอัตโนมัติ (Autostart) ในโทรศัพท์ Xiaomi, POCO, Redmi และรุ่นที่คล้ายกัน แล้วตั้งค่าการใช้แบตเตอรี่เป็น \"ไม่จำกัด\"</string>
     <string name="help_step2_title">การแก้ปัญหา</string>
-    <string name="help_step3_description">ยังมีปัญหาอยู่ใช่ไหม\? เรายินดีช่วยเหลือ! ใช้ปุ่มด้านล่างเพื่อติดต่อเราผ่านที่เก็บโค้ดบน GitHub</string>
-    <string name="help_step3_title">ติดต่อฝ่ายสนับสนุน</string>
     <string name="icons8_attribution">ไอคอนโดย Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">เวลารับชม</string>
     <string name="interval_timer_card_break_chip">ระยะเวลาพัก</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s-%2$s</string>
     <string name="usage_analytics_timeline_title">ไทม์ไลน์</string>
     <string name="usage_analytics_today">วันนี้</string>
-    <string name="visit_github">ไปที่ที่เก็บโค้ดบน GitHub</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="other">%1$d เซสชัน</item>
     </plurals>

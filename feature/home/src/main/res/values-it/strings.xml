@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Icona di autorizzazione di accessibilità</string>
     <string name="accessibility_explainer_not_now_button">Non ora</string>
-    <string name="accessibility_explainer_open_source">Il nostro codice è al 100\% open source su GitHub.</string>
     <string name="accessibility_explainer_privacy_note">Unreel utilizza questa autorizzazione solo per rilevare e bloccare i video brevi. Non raccogliamo alcun dato personale.</string>
     <string name="accessibility_explainer_proceed_button">Vai alle impostazioni</string>
     <string name="accessibility_explainer_step1">Tocca \"Vai alle impostazioni\" qui sotto per aprire le impostazioni di accessibilità di Android</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Scegli la tua opzione di blocco</string>
     <string name="help_step2_description">Se il blocco non funziona, disabilita e poi abilita il servizio di accessibilità. Consenti inoltre a Unreel di funzionare in background: attiva l\'Avvio automatico (Xiaomi, POCO, Redmi e telefoni simili) e imposta l\'utilizzo della batteria su \"Senza restrizioni\".</string>
     <string name="help_step2_title">Risoluzione dei problemi</string>
-    <string name="help_step3_description">Hai ancora problemi\? Siamo qui per aiutarti! Usa il pulsante qui sotto per contattarci sul nostro repository GitHub.</string>
-    <string name="help_step3_title">Contatta il supporto</string>
     <string name="icons8_attribution">Icone fornite da Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Tempo di visione</string>
     <string name="interval_timer_card_break_chip">Durata del blocco</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s-%2$s</string>
     <string name="usage_analytics_timeline_title">Cronologia</string>
     <string name="usage_analytics_today">Oggi</string>
-    <string name="visit_github">Visita il repository GitHub</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="one">%1$d sessione</item>
         <item quantity="other">%1$d sessioni</item>

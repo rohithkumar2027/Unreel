@@ -16,13 +16,11 @@
  */
 package com.unreel.app.feature.home.dialogs
 
-import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.slideInVertically
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -59,13 +57,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalInspectionMode
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.core.net.toUri
 import com.unreel.app.designsystem.component.AnimatedIcon
 import com.unreel.app.designsystem.component.AutoResizingText
 import com.unreel.app.designsystem.theme.UnreelTheme
@@ -112,7 +108,6 @@ fun AccessibilityExplainerBottomSheet(onDismiss: () -> Unit) {
 
 @Composable
 private fun AccessibilityExplainerContent(onDismiss: () -> Unit, onOpenSettings: () -> Unit) {
-    val context = LocalContext.current
     val hapticHelper = rememberHapticHelper()
 
     Box(
@@ -165,44 +160,6 @@ private fun AccessibilityExplainerContent(onDismiss: () -> Unit, onOpenSettings:
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            val githubUrl = stringResource(R.string.github_url)
-
-            // Open Source Link
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable {
-                        try {
-                            Timber.i("AccessibilityExplainer: Open source link clicked")
-                            val intent = Intent(Intent.ACTION_VIEW).apply {
-                                data = githubUrl.toUri()
-                            }
-                            context.startActivity(intent)
-                        } catch (e: Exception) {
-                            Timber.e(e, "Failed to open GitHub link")
-                        }
-                    },
-
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_github),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.size(20.dp),
-                )
-                Spacer(modifier = Modifier.width(16.dp))
-                AutoResizingText(
-                    text = stringResource(R.string.accessibility_explainer_open_source),
-                    style = MaterialTheme.typography.bodySmall,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.primary,
-                    maxLines = 1,
-                )
-            }
-
-            Spacer(modifier = Modifier.height(12.dp))
             // Privacy Note
             Card(
                 modifier = Modifier.fillMaxWidth(),

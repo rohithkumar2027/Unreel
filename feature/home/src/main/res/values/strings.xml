@@ -22,7 +22,6 @@
 
 
 
-    <string name="accessibility_explainer_open_source">Our code is 100\% open source on GitHub.</string>
 
     <string name="accessibility_explainer_privacy_note">Unreel only uses this permission to detect and stop short form content. We don\'t collect any personal information.</string>
 
@@ -131,7 +130,6 @@
     <string name="get_started">Get Started</string>
 
 
-    <string name="github_url" translatable="false">https://github.com/rohithkumar2027/Unreel</string>
 
 
     <string name="go_to_accessibility_settings">Go to Accessibility Settings</string>
@@ -152,9 +150,7 @@
 
     <string name="help_step2_title">Troubleshooting</string>
 
-    <string name="help_step3_description">Still having issues? We\'re here to help! Use the button below to reach out on our GitHub repo.</string>
 
-    <string name="help_step3_title">Contact Support</string>
 
     <string name="icons8_attribution">Icons provided by Icons8 (icons8.com)</string>
 
@@ -270,6 +266,5 @@
     <string name="usage_analytics_day_fri">Fri</string>
     <string name="usage_analytics_day_sat">Sat</string>
     <string name="usage_analytics_day_sun">Sun</string>
-    <string name="visit_github">Visit GitHub Repository</string>
 
 </resources>

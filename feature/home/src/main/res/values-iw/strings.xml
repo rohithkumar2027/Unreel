@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">סמל הרשאת נגישות</string>
     <string name="accessibility_explainer_not_now_button">לא עכשיו</string>
-    <string name="accessibility_explainer_open_source">הקוד שלנו הוא 100\% קוד פתוח ב-GitHub.</string>
     <string name="accessibility_explainer_privacy_note">‏Unreel משתמש בהרשאה הזו רק כדי לזהות ולעצור תוכן קצר. אנחנו לא אוספים שום מידע אישי.</string>
     <string name="accessibility_explainer_proceed_button">מעבר להגדרות</string>
     <string name="accessibility_explainer_step1">הקישו על \"מעבר להגדרות\" למטה כדי לפתוח את הגדרות הנגישות של Android</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">בחרו אפשרות חסימה</string>
     <string name="help_step2_description">אם החסימה לא עובדת, כבו את שירות הנגישות והפעילו אותו מחדש. בנוסף, אפשרו ל-Unreel לפעול ברקע: הפעילו את Autostart (בטלפונים של Xiaomi, POCO, Redmi ודומים להם) והגדירו את השימוש בסוללה כ-\"ללא הגבלה\".</string>
     <string name="help_step2_title">פתרון בעיות</string>
-    <string name="help_step3_description">עדיין יש בעיות\? אנחנו כאן כדי לעזור! השתמשו בכפתור שלמטה כדי לפנות אלינו במאגר שלנו ב-GitHub.</string>
-    <string name="help_step3_title">פנייה לתמיכה</string>
     <string name="icons8_attribution">הסמלים באדיבות Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">זמן צפייה</string>
     <string name="interval_timer_card_break_chip">משך ההפסקה</string>
@@ -108,5 +105,4 @@
     <string name="usage_analytics_day_fri">ו׳</string>
     <string name="usage_analytics_day_sat">ש׳</string>
     <string name="usage_analytics_day_sun">א׳</string>
-    <string name="visit_github">ביקור במאגר ב-GitHub</string>
 </resources>

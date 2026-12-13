@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Εικονίδιο Άδειας Προσβασιμότητας</string>
     <string name="accessibility_explainer_not_now_button">Όχι τώρα</string>
-    <string name="accessibility_explainer_open_source">Ο κώδικάς μας είναι 100\% ανοιχτός στο GitHub.</string>
     <string name="accessibility_explainer_privacy_note">Το Unreel χρησιμοποιεί αυτήν την άδεια μόνο για να εντοπίζει και να σταματάει τα σύντομα βίντεο. Δεν συλλέγουμε προσωπικά δεδομένα.</string>
     <string name="accessibility_explainer_proceed_button">Μετάβαση στις Ρυθμίσεις</string>
     <string name="accessibility_explainer_step1">Πατήστε \"Μετάβαση στις Ρυθμίσεις\" παρακάτω για να ανοίξετε τις ρυθμίσεις Προσβασιμότητας του Android</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Επιλέξτε την Επιλογή Αποκλεισμού</string>
     <string name="help_step2_description">Εάν ο αποκλεισμός δεν λειτουργεί, απενεργοποιήστε και μετά ενεργοποιήστε την υπηρεσία προσβασιμότητας. Επιτρέψτε επίσης στο Unreel να εκτελείται στο παρασκήνιο: ενεργοποιήστε την Αυτόματη εκκίνηση (Xiaomi, POCO, Redmi και παρόμοια τηλέφωνα) και ορίστε τη χρήση μπαταρίας του σε \"Χωρίς περιορισμούς\".</string>
     <string name="help_step2_title">Αντιμετώπιση προβλημάτων</string>
-    <string name="help_step3_description">Έχετε ακόμα προβλήματα; Είμαστε εδώ για να βοηθήσουμε! Χρησιμοποιήστε το παρακάτω κουμπί για να επικοινωνήσετε μαζί μας στο αποθετήριο GitHub.</string>
-    <string name="help_step3_title">Επικοινωνία με την Υποστήριξη</string>
     <string name="icons8_attribution">Εικονίδια παρέχονται από την Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Χρόνος παρακολούθησης</string>
     <string name="interval_timer_card_break_chip">Διάρκεια αποκλεισμού</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s-%2$s</string>
     <string name="usage_analytics_timeline_title">Χρονολόγιο</string>
     <string name="usage_analytics_today">Σήμερα</string>
-    <string name="visit_github">Επισκεφθείτε το αποθετήριο GitHub</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="one">%1$d συνεδρία</item>
         <item quantity="other">%1$d συνεδρίες</item>

@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Icon ng pahintulot sa Accessibility</string>
     <string name="accessibility_explainer_not_now_button">Hindi muna</string>
-    <string name="accessibility_explainer_open_source">100\% open source ang code namin sa GitHub.</string>
     <string name="accessibility_explainer_privacy_note">Ginagamit lang ng Unreel ang pahintulot na ito para ma-detect at mapigilan ang short-form content. Hindi kami nangongolekta ng anumang personal na impormasyon.</string>
     <string name="accessibility_explainer_proceed_button">Pumunta sa Settings</string>
     <string name="accessibility_explainer_step1">I-tap ang \"Pumunta sa Settings\" sa ibaba para buksan ang Accessibility settings ng Android</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Piliin ang opsyon sa pag-block</string>
     <string name="help_step2_description">Kung hindi gumagana ang pag-block, i-disable at i-enable muli ang accessibility service. Payagan din ang Unreel na tumakbo sa background: i-on ang Autostart (Xiaomi, POCO, Redmi at mga katulad na phone) at itakda ang paggamit ng baterya nito sa \"Hindi pinaghihigpitan\".</string>
     <string name="help_step2_title">Pag-troubleshoot</string>
-    <string name="help_step3_description">May problema pa rin\? Nandito kami para tumulong! Gamitin ang button sa ibaba para makipag-ugnayan sa amin sa GitHub repo.</string>
-    <string name="help_step3_title">Makipag-ugnayan sa suporta</string>
     <string name="icons8_attribution">Mga icon mula sa Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Oras ng panonood</string>
     <string name="interval_timer_card_break_chip">Haba ng pahinga</string>
@@ -106,5 +103,4 @@
     <string name="usage_analytics_day_fri">Biy</string>
     <string name="usage_analytics_day_sat">Sab</string>
     <string name="usage_analytics_day_sun">Lin</string>
-    <string name="visit_github">Bisitahin ang GitHub repository</string>
 </resources>

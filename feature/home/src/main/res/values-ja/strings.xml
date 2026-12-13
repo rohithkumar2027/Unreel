@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">ユーザー補助権限アイコン</string>
     <string name="accessibility_explainer_not_now_button">今はしない</string>
-    <string name="accessibility_explainer_open_source">当社のコードはGitHubで100\%オープンソースです。</string>
     <string name="accessibility_explainer_privacy_note">Unreelは、短い動画を検出して停止するためにのみこの権限を使用します。個人情報は一切収集しません。</string>
     <string name="accessibility_explainer_proceed_button">設定に進む</string>
     <string name="accessibility_explainer_step1">下の「設定に進む」をタップして、Androidのユーザー補助設定を開きます</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">ブロックオプションを選択</string>
     <string name="help_step2_description">ブロックが機能しない場合は、ユーザー補助サービスを無効にしてから有効にしてください。また、Unreelのバックグラウンド実行を許可してください：自動起動をオンにし（Xiaomi、POCO、Redmi などの端末）、バッテリー使用量を「制限なし」に設定してください。</string>
     <string name="help_step2_title">トラブルシューティング</string>
-    <string name="help_step3_description">まだ問題がありますか？喜んでお手伝いします！以下のボタンを使用して、GitHubリポジトリでお問い合わせください。</string>
-    <string name="help_step3_title">サポートに連絡</string>
     <string name="icons8_attribution">Icons8 (icons8.com) 提供のアイコン</string>
     <string name="interval_timer_card_allowance_chip">視聴時間</string>
     <string name="interval_timer_card_break_chip">ブロック時間</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s〜%2$s</string>
     <string name="usage_analytics_timeline_title">タイムライン</string>
     <string name="usage_analytics_today">今日</string>
-    <string name="visit_github">GitHubリポジトリにアクセス</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="other">%1$dセッション</item>
     </plurals>

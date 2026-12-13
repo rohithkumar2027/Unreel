@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Icône d\'autorisation d\'accessibilité</string>
     <string name="accessibility_explainer_not_now_button">Pas maintenant</string>
-    <string name="accessibility_explainer_open_source">Notre code est 100\% open source sur GitHub.</string>
     <string name="accessibility_explainer_privacy_note">Unreel utilise cette autorisation uniquement pour détecter et arrêter les vidéos courtes. Nous ne collectons aucune donnée personnelle.</string>
     <string name="accessibility_explainer_proceed_button">Aller aux paramètres</string>
     <string name="accessibility_explainer_step1">Appuyez sur \"Aller aux paramètres\" ci-dessous pour ouvrir les paramètres d\'accessibilité d\'Android</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Choisissez votre option de blocage</string>
     <string name="help_step2_description">Si le blocage ne fonctionne pas, désactivez puis réactivez le service d\'accessibilité. Autorisez aussi Unreel à s\'exécuter en arrière-plan : activez le démarrage automatique (Xiaomi, POCO, Redmi et téléphones similaires) et définissez son utilisation de la batterie sur \"Non restreinte\".</string>
     <string name="help_step2_title">Dépannage</string>
-    <string name="help_step3_description">Vous rencontrez toujours des problèmes \? Nous sommes là pour vous aider ! Utilisez le bouton ci-dessous pour nous contacter sur notre dépôt GitHub.</string>
-    <string name="help_step3_title">Contacter le support</string>
     <string name="icons8_attribution">Icônes fournies par Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Temps de visionnage</string>
     <string name="interval_timer_card_break_chip">Durée du blocage</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s-%2$s</string>
     <string name="usage_analytics_timeline_title">Chronologie</string>
     <string name="usage_analytics_today">Aujourd\'hui</string>
-    <string name="visit_github">Visiter le dépôt GitHub</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="one">%1$d session</item>
         <item quantity="other">%1$d sessions</item>

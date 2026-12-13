@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">एक्सेसिबिलिटी अनुमति आइकन</string>
     <string name="accessibility_explainer_not_now_button">अभी नहीं</string>
-    <string name="accessibility_explainer_open_source">हमारा कोड GitHub पर 100\% ओपन सोर्स है।</string>
     <string name="accessibility_explainer_privacy_note">Unreel इस अनुमति का उपयोग केवल छोटे वीडियो का पता लगाने और उन्हें रोकने के लिए करता है। हम कोई व्यक्तिगत जानकारी एकत्र नहीं करते हैं।</string>
     <string name="accessibility_explainer_proceed_button">सेटिंग्स पर जाएं</string>
     <string name="accessibility_explainer_step1">Android की एक्सेसिबिलिटी सेटिंग्स खोलने के लिए नीचे \"सेटिंग्स पर जाएं\" पर टैप करें</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">अपना ब्लॉक विकल्प चुनें</string>
     <string name="help_step2_description">यदि ब्लॉकिंग काम नहीं कर रही है, तो एक्सेसिबिलिटी सेवा को अक्षम करें और फिर सक्षम करें। साथ ही Unreel को बैकग्राउंड में चलने दें: ऑटोस्टार्ट चालू करें (Xiaomi, POCO, Redmi और इसी तरह के फ़ोन) और इसके बैटरी उपयोग को \"अप्रतिबंधित\" पर सेट करें।</string>
     <string name="help_step2_title">समस्या निवारण</string>
-    <string name="help_step3_description">अभी भी समस्याएँ आ रही हैं\? हम मदद के लिए यहाँ हैं! हमारे GitHub रेपो पर पहुँचने के लिए नीचे दिए गए बटन का उपयोग करें।</string>
-    <string name="help_step3_title">सहायता से संपर्क करें</string>
     <string name="icons8_attribution">Icons8 (icons8.com) द्वारा प्रदान किए गए आइकन</string>
     <string name="interval_timer_card_allowance_chip">देखने का समय</string>
     <string name="interval_timer_card_break_chip">ब्लॉक अवधि</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s-%2$s</string>
     <string name="usage_analytics_timeline_title">टाइमलाइन</string>
     <string name="usage_analytics_today">आज</string>
-    <string name="visit_github">GitHub रिपॉजिटरी पर जाएं</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="one">%1$d सत्र</item>
         <item quantity="other">%1$d सत्र</item>

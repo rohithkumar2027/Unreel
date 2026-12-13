@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">أيقونة إذن تسهيل الاستخدام</string>
     <string name="accessibility_explainer_not_now_button">ليس الآن</string>
-    <string name="accessibility_explainer_open_source">الكود الخاص بنا مفتوح المصدر 100\% على GitHub.</string>
     <string name="accessibility_explainer_privacy_note">يستخدم Unreel هذا الإذن فقط لاكتشاف المحتوى القصير وإيقافه. لا نجمع أي معلومات شخصية.</string>
     <string name="accessibility_explainer_proceed_button">الانتقال إلى الإعدادات</string>
     <string name="accessibility_explainer_step1">انقر على \"الانتقال إلى الإعدادات\" أدناه لفتح إعدادات تسهيل الاستخدام في Android</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">اختر خيار الحظر</string>
     <string name="help_step2_description">إذا لم يعمل الحظر، فأوقف خدمة تسهيل الاستخدام ثم فعّلها مجددًا. واسمح أيضًا لـ Unreel بالعمل في الخلفية: فعّل التشغيل التلقائي (Autostart) في هواتف Xiaomi وPOCO وRedmi والهواتف المشابهة، واضبط استخدام البطارية على \"غير مقيّد\".</string>
     <string name="help_step2_title">حل المشكلات</string>
-    <string name="help_step3_description">هل ما زلت تواجه مشكلات؟ نحن هنا للمساعدة! استخدم الزر أدناه للتواصل معنا عبر مستودعنا على GitHub.</string>
-    <string name="help_step3_title">التواصل مع الدعم</string>
     <string name="icons8_attribution">الأيقونات مقدمة من Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">وقت المشاهدة</string>
     <string name="interval_timer_card_break_chip">مدة الاستراحة</string>
@@ -110,5 +107,4 @@
     <string name="usage_analytics_day_fri">الجمعة</string>
     <string name="usage_analytics_day_sat">السبت</string>
     <string name="usage_analytics_day_sun">الأحد</string>
-    <string name="visit_github">زيارة مستودع GitHub</string>
 </resources>

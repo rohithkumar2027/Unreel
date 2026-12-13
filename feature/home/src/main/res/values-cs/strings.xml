@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Ikona oprávnění pro usnadnění přístupu</string>
     <string name="accessibility_explainer_not_now_button">Teď ne</string>
-    <string name="accessibility_explainer_open_source">Náš kód je 100\% open source na GitHubu.</string>
     <string name="accessibility_explainer_privacy_note">Unreel používá toto oprávnění pouze k detekci a zastavení krátkých videí. Neshromažďujeme žádné osobní údaje.</string>
     <string name="accessibility_explainer_proceed_button">Přejít do Nastavení</string>
     <string name="accessibility_explainer_step1">Klepněte na \"Přejít do Nastavení\" níže, abyste otevřeli nastavení usnadnění přístupu Androidu</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Vyberte možnost blokování</string>
     <string name="help_step2_description">Pokud blokování nefunguje, vypněte a poté zapněte službu usnadnění přístupu. Povolte také aplikaci Unreel běh na pozadí: zapněte Automatické spouštění (Xiaomi, POCO, Redmi a podobné telefony) a nastavte její využití baterie na \"Neomezeno\".</string>
     <string name="help_step2_title">Odstraňování problémů</string>
-    <string name="help_step3_description">Stále máte problémy\? Jsme tu, abychom vám pomohli! Použijte tlačítko níže a kontaktujte nás na našem GitHub repozitáři.</string>
-    <string name="help_step3_title">Kontaktujte podporu</string>
     <string name="icons8_attribution">Ikony poskytuje Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Doba sledování</string>
     <string name="interval_timer_card_break_chip">Doba blokování</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s-%2$s</string>
     <string name="usage_analytics_timeline_title">Časová osa</string>
     <string name="usage_analytics_today">Dnes</string>
-    <string name="visit_github">Navštívit úložiště GitHub</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="one">%1$d relace</item>
         <item quantity="other">%1$d relací</item>

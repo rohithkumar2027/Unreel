@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Biểu tượng Quyền truy cập</string>
     <string name="accessibility_explainer_not_now_button">Để sau</string>
-    <string name="accessibility_explainer_open_source">Mã của chúng tôi là 100\% mã nguồn mở trên GitHub.</string>
     <string name="accessibility_explainer_privacy_note">Unreel chỉ sử dụng quyền này để phát hiện và dừng video ngắn. Chúng tôi không thu thập bất kỳ thông tin cá nhân nào.</string>
     <string name="accessibility_explainer_proceed_button">Đi tới Cài đặt</string>
     <string name="accessibility_explainer_step1">Nhấn \"Đi tới Cài đặt\" bên dưới để mở cài đặt Trợ năng của Android</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Chọn tùy chọn chặn</string>
     <string name="help_step2_description">Nếu chặn không hoạt động, hãy tắt rồi bật lại dịch vụ trợ năng. Đồng thời cho phép Unreel chạy trong nền: bật Tự khởi động (Xiaomi, POCO, Redmi và các điện thoại tương tự) và đặt mức sử dụng pin thành \"Không hạn chế\".</string>
     <string name="help_step2_title">Khắc phục sự cố</string>
-    <string name="help_step3_description">Vẫn gặp sự cố\? Chúng tôi ở đây để giúp đỡ! Sử dụng nút bên dưới để liên hệ trên kho GitHub của chúng tôi.</string>
-    <string name="help_step3_title">Liên hệ hỗ trợ</string>
     <string name="icons8_attribution">Các biểu tượng được cung cấp bởi Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Thời gian xem</string>
     <string name="interval_timer_card_break_chip">Thời gian chặn</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s-%2$s</string>
     <string name="usage_analytics_timeline_title">Dòng thời gian</string>
     <string name="usage_analytics_today">Hôm nay</string>
-    <string name="visit_github">Truy cập kho lưu trữ GitHub</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="other">%1$d phiên</item>
     </plurals>

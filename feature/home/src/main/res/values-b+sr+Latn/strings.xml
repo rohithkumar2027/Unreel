@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Ikona dozvole za pristupačnost</string>
     <string name="accessibility_explainer_not_now_button">Ne sada</string>
-    <string name="accessibility_explainer_open_source">Naš kod je 100\% otvorenog koda na GitHub-u.</string>
     <string name="accessibility_explainer_privacy_note">Unreel koristi ovu dozvolu samo za detekciju i zaustavljanje kratkog video sadržaja. Ne prikupljamo nikakve lične podatke.</string>
     <string name="accessibility_explainer_proceed_button">Idi na podešavanja</string>
     <string name="accessibility_explainer_step1">Dodirnite „Idi na podešavanja“ ispod da biste otvorili Android-ova podešavanja pristupačnosti</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Izaberite opciju blokiranja</string>
     <string name="help_step2_description">Ako blokiranje ne radi, onemogućite, a zatim omogućite uslugu pristupačnosti. Takođe dozvolite aplikaciji Unreel da radi u pozadini: uključite Automatsko pokretanje (Xiaomi, POCO, Redmi i slični telefoni) i podesite njenu potrošnju baterije na „Neograničeno“.</string>
     <string name="help_step2_title">Rešavanje problema</string>
-    <string name="help_step3_description">I dalje imate problema\? Tu smo da pomognemo! Koristite dugme ispod da nas kontaktirate na našem GitHub repozitorijumu.</string>
-    <string name="help_step3_title">Kontaktirajte podršku</string>
     <string name="icons8_attribution">Ikone obezbedio Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Vreme gledanja</string>
     <string name="interval_timer_card_break_chip">Trajanje blokade</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s-%2$s</string>
     <string name="usage_analytics_timeline_title">Vremenska linija</string>
     <string name="usage_analytics_today">Danas</string>
-    <string name="visit_github">Posetite GitHub repozitorijum</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="one">%1$d sesija</item>
         <item quantity="few">%1$d sesije</item>

@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Ikon for tilladelse til hjælpefunktioner</string>
     <string name="accessibility_explainer_not_now_button">Ikke nu</string>
-    <string name="accessibility_explainer_open_source">Vores kode er 100 \% open source på GitHub.</string>
     <string name="accessibility_explainer_privacy_note">Unreel bruger kun denne tilladelse til at registrere og stoppe korte videoer. Vi indsamler ingen personlige oplysninger.</string>
     <string name="accessibility_explainer_proceed_button">Gå til Indstillinger</string>
     <string name="accessibility_explainer_step1">Tryk på \"Gå til Indstillinger\" nedenfor for at åbne Androids indstillinger for hjælpefunktioner</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Vælg din blokeringsmulighed</string>
     <string name="help_step2_description">Hvis blokeringen ikke virker, så slå tilgængelighedstjenesten fra og til igen. Tillad også Unreel at køre i baggrunden: Slå Autostart til (Xiaomi, POCO, Redmi og lignende telefoner), og indstil batteriforbruget til \"Ubegrænset\".</string>
     <string name="help_step2_title">Fejlfinding</string>
-    <string name="help_step3_description">Har du stadig problemer\? Vi hjælper gerne! Brug knappen nedenfor til at kontakte os via vores GitHub-repo.</string>
-    <string name="help_step3_title">Kontakt support</string>
     <string name="icons8_attribution">Ikoner leveret af Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Seertid</string>
     <string name="interval_timer_card_break_chip">Blokeringstid</string>
@@ -106,5 +103,4 @@
     <string name="usage_analytics_day_fri">Fre</string>
     <string name="usage_analytics_day_sat">Lør</string>
     <string name="usage_analytics_day_sun">Søn</string>
-    <string name="visit_github">Besøg GitHub-repoet</string>
 </resources>

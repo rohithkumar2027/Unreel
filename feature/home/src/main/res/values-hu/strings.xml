@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Kisegítő lehetőségek engedélyének ikonja</string>
     <string name="accessibility_explainer_not_now_button">Most nem</string>
-    <string name="accessibility_explainer_open_source">Kódunk 100\%-ban nyílt forráskódú a GitHubon.</string>
     <string name="accessibility_explainer_privacy_note">A Unreel csak ezt az engedélyt használja a rövid videók észlelésére és leállítására. Nem gyűjtünk személyes adatokat.</string>
     <string name="accessibility_explainer_proceed_button">Ugrás a beállításokhoz</string>
     <string name="accessibility_explainer_step1">Érintsd meg az alábbi „Ugrás a beállításokhoz” gombot az Android Kisegítő lehetőségek beállításainak megnyitásához</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Válaszd ki a blokkolási lehetőséget</string>
     <string name="help_step2_description">Ha a blokkolás nem működik, tiltsd le, majd engedélyezd a kisegítő lehetőségek szolgáltatást. Engedélyezd azt is, hogy a Unreel a háttérben fusson: kapcsold be az Automatikus indítást (Xiaomi, POCO, Redmi és hasonló telefonok), és állítsd az akkumulátorhasználatát „Korlátlan” értékre.</string>
     <string name="help_step2_title">Hibaelhárítás</string>
-    <string name="help_step3_description">Még mindig problémáid vannak\? Itt vagyunk, hogy segítsünk! Az alábbi gombbal felveheted velünk a kapcsolatot a GitHub-tárolónkban.</string>
-    <string name="help_step3_title">Kapcsolatfelvétel az ügyfélszolgálattal</string>
     <string name="icons8_attribution">Ikonok az Icons8-tól (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Nézési idő</string>
     <string name="interval_timer_card_break_chip">Blokkolás hossza</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s-%2$s</string>
     <string name="usage_analytics_timeline_title">Idővonal</string>
     <string name="usage_analytics_today">Ma</string>
-    <string name="visit_github">GitHub-tároló megnyitása</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="one">%1$d munkamenet</item>
         <item quantity="other">%1$d munkamenet</item>

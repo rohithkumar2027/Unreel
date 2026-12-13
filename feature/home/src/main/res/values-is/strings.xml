@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Tákn fyrir aðgengisheimild</string>
     <string name="accessibility_explainer_not_now_button">Ekki núna</string>
-    <string name="accessibility_explainer_open_source">Kóðinn okkar er 100 \% opinn á GitHub.</string>
     <string name="accessibility_explainer_privacy_note">Unreel notar þessa heimild eingöngu til að greina og stöðva stutt myndbönd. Við söfnum engum persónuupplýsingum.</string>
     <string name="accessibility_explainer_proceed_button">Fara í stillingar</string>
     <string name="accessibility_explainer_step1">Ýttu á „Fara í stillingar“ hér fyrir neðan til að opna aðgengisstillingar Android</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Veldu lokunarvalkost</string>
     <string name="help_step2_description">Ef lokunin virkar ekki skaltu slökkva og kveikja aftur á aðgengisþjónustunni. Leyfðu Unreel einnig að keyra í bakgrunni: kveiktu á Autostart (Xiaomi, POCO, Redmi og sambærilegir símar) og stilltu rafhlöðunotkun á „Ótakmarkað“.</string>
     <string name="help_step2_title">Úrræðaleit</string>
-    <string name="help_step3_description">Ertu enn í vandræðum\? Við erum hér til að hjálpa! Notaðu hnappinn hér fyrir neðan til að hafa samband í gegnum GitHub-safnið okkar.</string>
-    <string name="help_step3_title">Hafa samband við aðstoð</string>
     <string name="icons8_attribution">Tákn frá Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Áhorfstími</string>
     <string name="interval_timer_card_break_chip">Lokunartími</string>
@@ -106,5 +103,4 @@
     <string name="usage_analytics_day_fri">Fös</string>
     <string name="usage_analytics_day_sat">Lau</string>
     <string name="usage_analytics_day_sun">Sun</string>
-    <string name="visit_github">Skoða GitHub-safnið</string>
 </resources>

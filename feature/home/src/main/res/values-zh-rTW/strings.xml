@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">無障礙權限圖示</string>
     <string name="accessibility_explainer_not_now_button">暫不</string>
-    <string name="accessibility_explainer_open_source">我們的程式碼在 GitHub 上 100\% 開源。</string>
     <string name="accessibility_explainer_privacy_note">Unreel 僅使用此權限來偵測並停止短影音內容。我們不會收集任何個人資訊。</string>
     <string name="accessibility_explainer_proceed_button">前往設定</string>
     <string name="accessibility_explainer_step1">點擊下方的「前往設定」以開啟 Android 的無障礙設定</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">選擇你的封鎖選項</string>
     <string name="help_step2_description">如果封鎖無效，請停用然後重新啟用無障礙服務。同時允許 Unreel 在背景執行：開啟自動啟動（小米、POCO、紅米及類似手機），並將其電池用量設為「不受限制」。</string>
     <string name="help_step2_title">疑難排解</string>
-    <string name="help_step3_description">仍然有問題？我們隨時為你提供協助！使用下方按鈕在我們的 GitHub 儲存庫上與我們聯繫。</string>
-    <string name="help_step3_title">聯絡支援</string>
     <string name="icons8_attribution">圖示由 Icons8 提供 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">觀看時間</string>
     <string name="interval_timer_card_break_chip">封鎖時間</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s-%2$s</string>
     <string name="usage_analytics_timeline_title">時間軸</string>
     <string name="usage_analytics_today">今天</string>
-    <string name="visit_github">造訪 GitHub 儲存庫</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="other">%1$d 次觀看</item>
     </plurals>

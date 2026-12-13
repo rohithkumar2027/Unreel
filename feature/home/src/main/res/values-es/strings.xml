@@ -18,7 +18,6 @@
 <resources>
     <string name="accessibility_explainer_icon_description">Icono de permiso de accesibilidad</string>
     <string name="accessibility_explainer_not_now_button">Ahora no</string>
-    <string name="accessibility_explainer_open_source">Nuestro código es 100\% abierto y está en GitHub.</string>
     <string name="accessibility_explainer_privacy_note">Unreel solo usa este permiso para detectar y detener vídeos cortos. No recopilamos ninguna información personal.</string>
     <string name="accessibility_explainer_proceed_button">Ir a Ajustes</string>
     <string name="accessibility_explainer_step1">Toca \"Ir a Ajustes\" abajo para abrir los ajustes de accesibilidad de Android</string>
@@ -49,8 +48,6 @@
     <string name="help_step1_title">Elige una opción de bloqueo</string>
     <string name="help_step2_description">Si el bloqueo no funciona, desactiva y vuelve a activar el servicio de accesibilidad. Permite también que Unreel se ejecute en segundo plano: activa el Inicio automático (Xiaomi, POCO, Redmi y teléfonos similares) y configura su uso de batería como \"Sin restricciones\".</string>
     <string name="help_step2_title">Solución de problemas</string>
-    <string name="help_step3_description">¿Sigues teniendo problemas? Estamos aquí para ayudarte. Usa el botón de abajo para contactarnos en nuestro repositorio de GitHub.</string>
-    <string name="help_step3_title">Contactar con soporte</string>
     <string name="icons8_attribution">Iconos proporcionados por Icons8 (icons8.com)</string>
     <string name="interval_timer_card_allowance_chip">Tiempo de visualización</string>
     <string name="interval_timer_card_break_chip">Duración del bloqueo</string>
@@ -100,7 +97,6 @@
     <string name="usage_analytics_time_range">%1$s-%2$s</string>
     <string name="usage_analytics_timeline_title">Cronología</string>
     <string name="usage_analytics_today">Hoy</string>
-    <string name="visit_github">Visitar el repositorio de GitHub</string>
     <plurals name="usage_analytics_session_count">
         <item quantity="one">%1$d sesión</item>
         <item quantity="other">%1$d sesiones</item>
