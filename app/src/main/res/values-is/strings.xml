@@ -16,8 +16,8 @@
   ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <resources>
-    <string name="app_name">Scrolless</string>
-    <string name="accessibility_service_description">Þessi þjónusta greinir þegar Reels, Shorts, TikTok og Facebook Reels eru opnuð svo Scrolless geti lokað á þau ef það er stillt þannig.</string>
+    <string name="app_name">Unreel</string>
+    <string name="accessibility_service_description">Þessi þjónusta greinir þegar Reels, Shorts, TikTok og Facebook Reels eru opnuð svo Unreel geti lokað á þau ef það er stillt þannig.</string>
     <string name="tiktok_blocked_title">Lokað er á TikTok-myndbönd</string>
     <string name="tiktok_blocked_description">Notaðu flipana hér fyrir neðan til að opna Innhólf eða Prófíl.</string>
 </resources>

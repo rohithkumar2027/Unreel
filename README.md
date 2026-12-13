@@ -1,32 +1,32 @@
-<h1 align="center">Scrolless</h1>
+<h1 align="center">Unreel</h1>
 <h3 align="center">Anti Brain Rot App</h3>
 
-<p align="center"><img src="art/app_logo.png" alt="Scrolless" height="256"></p>
-<p align="center"> 
-  <br/>  
-  <a href="https://opensource.org/license/gpl-3"><img src="https://img.shields.io/badge/License-GPL_3.0-blue.svg?color=3F51B5&style=for-the-badge&label=License&logoColor=000000&labelColor=ececec" alt="License: AGPLv3"></a>
-  <br/>
-  <a href="https://play.google.com/store/apps/details?id=com.scrolless.app"><img src="https://play.google.com/intl/en_us/badges/images/generic/en-play-badge.png" alt="Get it on Google Play" height="70"></a>
-  <br/>  
-  <br/>   
+<p align="center"><img src="art/app_logo.png" alt="Unreel" height="256"></p>
+<p align="center">
+  <a href="https://opensource.org/license/gpl-3"><img src="https://img.shields.io/badge/License-GPL_3.0-blue.svg?color=3F51B5&style=for-the-badge&label=License&logoColor=000000&labelColor=ececec" alt="License: GPLv3"></a>
 </p>
 
-**Scrolless** is an open-source Android application designed to help users avoid excessive consumption of brain rot by blocking distracting content like Instagram Reels, TikTok, and YouTube Shorts. 
+**Unreel** is an open-source Android application designed to help users avoid excessive consumption of brain rot by blocking distracting content like Instagram Reels, TikTok, and YouTube Shorts. 
 
 Using Android's accessibility permissions, the app detects and blocks this type of content whenever it appears on the screen.
-Since the app requires accessibility permissions, which can have sketchy uses, Scrolless is fully open-source.
+Since the app requires accessibility permissions, which can have sketchy uses, Unreel is fully open-source.
 
 
 ## Features
+
+- **Hide Reels & Shorts tabs** *(new)*
+  Removes the Reels button from Instagram's bottom bar and the Shorts button from YouTube's, so the short-form feed
+  looks like it doesn't exist in the app. Turn it off in **Settings → Hide Reels & Shorts tabs** to show them again.
+
+- **Reel counter at the top** *(new)*
+  While you watch Reels or Shorts, a small pill sits at the top-centre of the video showing how many reels you've
+  watched today and how much of your daily or interval allowance you've used. Taps and swipes pass through it.
 
 - **Block All**  
   Instantly block access to all supported platforms, including Instagram Reels, TikTok, YouTube Shorts, and Facebook Reels.
 
 - **Daily Limit**  
   Set a daily limit for how long you can spend on supported platforms. Once the limit is reached, access is blocked for the rest of the day.
-
-- **Live Brain Rot Timer**  
-  A real-time overlay timer tracks your session while watching Shorts or Reels, keeping you aware of your screen time.
 
 - **Pause**   
   Pause the blocking feature for 5 minutes, allowing temporary access to the platforms.
@@ -53,26 +53,31 @@ Since the app requires accessibility permissions, which can have sketchy uses, S
 
 ## Troubleshooting
 
-**Scrolless stops working or Android says the service is "not working"**
+**Unreel stops working or Android says the service is "not working"**
 
-Some phones stop apps running in the background when you clear them from recent apps. This takes the accessibility service down with them. Scrolless shows a warning when this happens. To fix it:
+Some phones stop apps running in the background when you clear them from recent apps. This takes the accessibility service down with them. Unreel shows a warning when this happens. To fix it:
 
-1. Open Accessibility settings, then turn Scrolless off and on again.
-2. Tap **Allow background activity** in Scrolless and confirm the system popup. On some phones you also need to allow background activity in the phone's own settings:
+1. Open Accessibility settings, then turn Unreel off and on again.
+2. Tap **Allow background activity** in Unreel and confirm the system popup. On some phones you also need to allow background activity in the phone's own settings:
    - **Xiaomi / Redmi / POCO (MIUI, HyperOS):** turn on **Autostart** and set Battery saver to **No restrictions**.
-   - **Huawei / Honor:** in App launch, set Scrolless to **Manage manually** with Auto-launch and Run in background turned on.
+   - **Huawei / Honor:** in App launch, set Unreel to **Manage manually** with Auto-launch and Run in background turned on.
    - **Oppo / Realme / OnePlus:** turn on **Allow auto launch** and **Allow background activity**.
    - **Vivo / iQOO:** turn on **Auto-start** and **Allow high background power consumption**.
-   - **Samsung:** set battery usage to **Unrestricted** and remove Scrolless from **Sleeping apps**.
+   - **Samsung:** set battery usage to **Unrestricted** and remove Unreel from **Sleeping apps**.
 
 More device-specific tips are at [dontkillmyapp.com](https://dontkillmyapp.com).
 
 # Architecture
 
-Scrolless app architecture is inspired by the Google open source project [Jetcaster](https://github.com/android/compose-samples/tree/main/Jetcaster), published under the [Apache License](https://github.com/android/compose-samples/blob/main/LICENSE).
+Unreel app architecture is inspired by the Google open source project [Jetcaster](https://github.com/android/compose-samples/tree/main/Jetcaster), published under the [Apache License](https://github.com/android/compose-samples/blob/main/LICENSE).
 
 Some icons used in this app are obtained from [Icons8](https://icons8.com).
 
-## Star History
+## Credits
 
-[![Star History Chart](https://api.star-history.com/svg?repos=DuarteBarbosaDev/Scrolless&type=Date)](https://star-history.com/#DuarteBarbosaPT/Scrolless&Date)
+Unreel is a modified fork of [Scrolless](https://github.com/duartebarbosadev/scrolless) by Duarte Barbosa,
+licensed under the [GNU GPL v3](LICENSE). Changes from the original:
+
+- Renamed the app to Unreel (package `com.unreel.app`).
+- Added the option to hide the Reels / Shorts navigation tabs.
+- Replaced the draggable timer with a reel counter pinned to the top of the video.

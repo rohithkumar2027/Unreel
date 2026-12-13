@@ -7,7 +7,7 @@ skip_docs
 ROOT_DIR = File.expand_path("..", __dir__)
 GRADLE_FILE = File.join(ROOT_DIR, "app", "build.gradle.kts")
 METADATA_DIR = File.join(ROOT_DIR, "fastlane", "metadata", "android")
-PACKAGE_NAME = "com.scrolless.app"
+PACKAGE_NAME = "com.unreel.app"
 RELEASE_ASSET_NAMES = %w[app-play-release.apk app-oss-release.apk].freeze
 
 def gradle_value(name)
@@ -99,7 +99,7 @@ def upload_play_release!(track:, status:)
 end
 
 def github_repository
-  ENV.fetch("GITHUB_REPOSITORY", "duartebarbosadev/Scrolless")
+  ENV.fetch("GITHUB_REPOSITORY", "rohithkumar2027/Unreel")
 end
 
 def release_github_api(allow_not_found: false, **options)

@@ -1,6 +1,6 @@
 Engar auglýsingar. Engin rakning. Opinn hugbúnaður að fullu.
 
-Scrolless hjálpar þér að draga úr áhorfi á stutt myndbönd í TikTok, Instagram Reels, YouTube Shorts, Facebook Reels og Snapchat, á meðan restin af hverju forriti virkar áfram. Eyddu minni tíma í endalausar streymisveitur, haltu einbeitingunni og endurheimtu skjátímann þinn – enginn notandaaðgangur nauðsynlegur.
+Unreel hjálpar þér að draga úr áhorfi á stutt myndbönd í TikTok, Instagram Reels, YouTube Shorts, Facebook Reels og Snapchat, á meðan restin af hverju forriti virkar áfram. Eyddu minni tíma í endalausar streymisveitur, haltu einbeitingunni og endurheimtu skjátímann þinn – enginn notandaaðgangur nauðsynlegur.
 
 Veldu hvernig þú lokar
 • Loka á allt: lokar straumum með stuttum myndböndum um leið og þeir opnast.
@@ -22,12 +22,12 @@ Studd forrit
 TikTok, TikTok Lite, Instagram Reels, YouTube Shorts, Facebook Reels, Facebook Lite og Snapchat.
 
 Persónuvernd frá grunni
-Scrolless er án auglýsinga, greininga og rakningar og þarf engan notandaaðgang. Notkunarsagan þín helst í símanum þínum og kóðinn er öllum opinn til skoðunar.
+Unreel er án auglýsinga, greininga og rakningar og þarf engan notandaaðgang. Notkunarsagan þín helst í símanum þínum og kóðinn er öllum opinn til skoðunar.
 
 Aðgengisheimild
-Scrolless notar aðgengisþjónustuna eingöngu til að greina studda skjái með stuttum myndböndum og beita lokunarreglunum þínum. Forritið tekur ekki upp, vistar né sendir efnið á skjánum þínum. Allt gerist í tækinu þínu.
+Unreel notar aðgengisþjónustuna eingöngu til að greina studda skjái með stuttum myndböndum og beita lokunarreglunum þínum. Forritið tekur ekki upp, vistar né sendir efnið á skjánum þínum. Allt gerist í tækinu þínu.
 
 Minna hugsunarlaust skrun, einu skruni minna í einu.
 
-Frumkóði: https://github.com/DuarteBarbosaDev/Scrolless
+Frumkóði: https://github.com/rohithkumar2027/Unreel
 Tákn frá Icons8

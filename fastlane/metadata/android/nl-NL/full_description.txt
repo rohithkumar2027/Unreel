@@ -1,6 +1,6 @@
 Geen advertenties. Geen tracking. Volledig open source.
 
-Scrolless helpt je minder korte video's te kijken in TikTok, Instagram Reels, YouTube Shorts, Facebook Reels en Snapchat, terwijl de rest van elke app gewoon blijft werken. Besteed minder tijd aan eindeloze feeds, blijf gefocust en neem je schermtijd terug, zonder account.
+Unreel helpt je minder korte video's te kijken in TikTok, Instagram Reels, YouTube Shorts, Facebook Reels en Snapchat, terwijl de rest van elke app gewoon blijft werken. Besteed minder tijd aan eindeloze feeds, blijf gefocust en neem je schermtijd terug, zonder account.
 
 Kies hoe je blokkeert
 • Alles blokkeren: sluit feeds met korte video's zodra ze openen.
@@ -22,12 +22,12 @@ Ondersteunde apps
 TikTok, TikTok Lite, Instagram Reels, YouTube Shorts, Facebook Reels, Facebook Lite en Snapchat.
 
 Privé vanaf het begin
-Scrolless heeft geen advertenties, analytics of tracking en heeft geen account nodig. Je gebruiksgeschiedenis blijft op je telefoon, en de code is open zodat iedereen hem kan controleren.
+Unreel heeft geen advertenties, analytics of tracking en heeft geen account nodig. Je gebruiksgeschiedenis blijft op je telefoon, en de code is open zodat iedereen hem kan controleren.
 
 Toegankelijkheidsrechten
-Scrolless gebruikt Toegankelijkheid alleen om ondersteunde schermen met korte video's te herkennen en je blokkeerregels toe te passen. Het neemt je scherminhoud niet op, slaat die niet op en verstuurt die niet. Alles gebeurt op je apparaat.
+Unreel gebruikt Toegankelijkheid alleen om ondersteunde schermen met korte video's te herkennen en je blokkeerregels toe te passen. Het neemt je scherminhoud niet op, slaat die niet op en verstuurt die niet. Alles gebeurt op je apparaat.
 
 Minder gedachteloos scrollen, één scroll minder per keer.
 
-Broncode: https://github.com/DuarteBarbosaDev/Scrolless
+Broncode: https://github.com/rohithkumar2027/Unreel
 Iconen door Icons8

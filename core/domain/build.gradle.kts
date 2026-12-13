@@ -36,7 +36,7 @@ plugins {
 }
 
 android {
-    namespace = "com.scrolless.app.core.domain"
+    namespace = "com.unreel.app.core.domain"
 
     defaultConfig {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

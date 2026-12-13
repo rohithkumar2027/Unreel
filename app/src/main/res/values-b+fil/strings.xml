@@ -16,8 +16,8 @@
   ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <resources>
-    <string name="app_name">Scrolless</string>
-    <string name="accessibility_service_description">Nade-detect ng serbisyong ito kapag binuksan ang Reels, Shorts, TikTok, at Facebook Reels para ma-block ito ng Scrolless kung naka-configure.</string>
+    <string name="app_name">Unreel</string>
+    <string name="accessibility_service_description">Nade-detect ng serbisyong ito kapag binuksan ang Reels, Shorts, TikTok, at Facebook Reels para ma-block ito ng Unreel kung naka-configure.</string>
     <string name="tiktok_blocked_title">Naka-block ang mga video sa TikTok</string>
     <string name="tiktok_blocked_description">Gamitin ang mga tab sa ibaba para buksan ang Inbox o Profile.</string>
 </resources>

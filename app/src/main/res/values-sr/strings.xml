@@ -16,8 +16,8 @@
   ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <resources>
-    <string name="accessibility_service_description">Ова услуга открива када се отворе Reels, Shorts, TikTok и Facebook Reels, како би их Scrolless могао блокирати ако је тако подешен.</string>
-    <string name="app_name">Scrolless</string>
+    <string name="accessibility_service_description">Ова услуга открива када се отворе Reels, Shorts, TikTok и Facebook Reels, како би их Unreel могао блокирати ако је тако подешен.</string>
+    <string name="app_name">Unreel</string>
     <string name="tiktok_blocked_title">TikTok видео-снимци су блокирани</string>
     <string name="tiktok_blocked_description">Користите картице на дну да бисте отворили „Пријемно сандуче“ или „Профил“.</string>
 </resources>

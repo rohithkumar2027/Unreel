@@ -16,8 +16,8 @@
   ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <resources>
-    <string name="app_name">Scrolless</string>
-    <string name="accessibility_service_description">See teenus tuvastab, kui avatakse Reels, Shorts, TikTok või Facebook Reels, et Scrolless saaks need seadistuse korral blokeerida.</string>
+    <string name="app_name">Unreel</string>
+    <string name="accessibility_service_description">See teenus tuvastab, kui avatakse Reels, Shorts, TikTok või Facebook Reels, et Unreel saaks need seadistuse korral blokeerida.</string>
     <string name="tiktok_blocked_title">TikToki videod on blokeeritud</string>
     <string name="tiktok_blocked_description">Kasuta allolevaid vahekaarte, et avada postkast või profiil.</string>
 </resources>

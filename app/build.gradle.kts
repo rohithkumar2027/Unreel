@@ -39,10 +39,10 @@ plugins {
 }
 
 android {
-    namespace = "com.scrolless.app"
+    namespace = "com.unreel.app"
 
     defaultConfig {
-        applicationId = "com.scrolless.app"
+        applicationId = "com.unreel.app"
         versionCode = 24
         versionName = "1.8.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

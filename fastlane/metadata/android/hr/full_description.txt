@@ -1,6 +1,6 @@
 Bez oglasa. Bez praćenja. Potpuno otvoren kod.
 
-Scrolless vam pomaže smanjiti kratke videozapise u aplikacijama TikTok, Instagram Reels, YouTube Shorts, Facebook Reels i Snapchat, dok ostatak svake aplikacije i dalje normalno radi. Provodite manje vremena u beskrajnim feedovima, ostanite usredotočeni i vratite kontrolu nad vremenom pred zaslonom, bez potrebe za računom.
+Unreel vam pomaže smanjiti kratke videozapise u aplikacijama TikTok, Instagram Reels, YouTube Shorts, Facebook Reels i Snapchat, dok ostatak svake aplikacije i dalje normalno radi. Provodite manje vremena u beskrajnim feedovima, ostanite usredotočeni i vratite kontrolu nad vremenom pred zaslonom, bez potrebe za računom.
 
 Odaberite način blokiranja
 • Blokiraj sve: zatvara feedove s kratkim videozapisima čim se otvore.
@@ -22,12 +22,12 @@ Podržane aplikacije
 TikTok, TikTok Lite, Instagram Reels, YouTube Shorts, Facebook Reels, Facebook Lite i Snapchat.
 
 Privatnost od samog početka
-Scrolless nema oglase, analitiku ni praćenje i ne traži račun. Povijest korištenja ostaje na vašem telefonu, a kod je otvoren pa ga svatko može provjeriti.
+Unreel nema oglase, analitiku ni praćenje i ne traži račun. Povijest korištenja ostaje na vašem telefonu, a kod je otvoren pa ga svatko može provjeriti.
 
 Dopuštenje za pristupačnost
-Scrolless koristi pristupačnost samo za prepoznavanje podržanih zaslona s kratkim videozapisima i primjenu vaših pravila blokiranja. Ne snima, ne pohranjuje i ne šalje sadržaj vašeg zaslona. Sve se odvija na vašem uređaju.
+Unreel koristi pristupačnost samo za prepoznavanje podržanih zaslona s kratkim videozapisima i primjenu vaših pravila blokiranja. Ne snima, ne pohranjuje i ne šalje sadržaj vašeg zaslona. Sve se odvija na vašem uređaju.
 
 Manje besciljnog listanja, svaki put jedan scroll manje.
 
-Izvorni kod: https://github.com/DuarteBarbosaDev/Scrolless
+Izvorni kod: https://github.com/rohithkumar2027/Unreel
 Ikone: Icons8

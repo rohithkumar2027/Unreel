@@ -9,9 +9,9 @@ Screens land in raw/<locale>/<screen>.png (device resolution).
 """
 import os, subprocess, sys, time
 
-PKG = 'com.scrolless.app.debug'
-ACTIVITY = f'{PKG}/com.scrolless.app.ui.MainActivity'
-SERVICE = f'{PKG}/com.scrolless.app.accessibility.ScrollessBlockAccessibilityService'
+PKG = 'com.unreel.app.debug'
+ACTIVITY = f'{PKG}/com.unreel.app.ui.MainActivity'
+SERVICE = f'{PKG}/com.unreel.app.accessibility.UnreelBlockAccessibilityService'
 HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, 'raw')
 
@@ -82,7 +82,7 @@ def open_app():
 
 
 def seed():
-    adb('am', 'broadcast', '-n', f'{PKG}/com.scrolless.app.debug.ScreenshotSeedReceiver')
+    adb('am', 'broadcast', '-n', f'{PKG}/com.unreel.app.debug.ScreenshotSeedReceiver')
     time.sleep(2)
 
 

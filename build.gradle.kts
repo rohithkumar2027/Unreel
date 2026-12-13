@@ -50,7 +50,7 @@ subprojects {
         kotlin {
             target("**/*.kt")
             targetExclude(
-                "**/ui/ScrollessAppState.kt",
+                "**/ui/UnreelAppState.kt",
                 "**/ui/tooling/DevicePreviews.kt",
                 "**/GradientScrim.kt",
                 "**/designsystem/theme/Typography.kt",

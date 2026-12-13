@@ -36,7 +36,7 @@ plugins {
 }
 
 android {
-    namespace = "com.scrolless.app.core.designsystem"
+    namespace = "com.unreel.app.core.designsystem"
 
     defaultConfig {
         vectorDrawables.useSupportLibrary = true

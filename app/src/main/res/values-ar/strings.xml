@@ -16,8 +16,8 @@
   ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <resources>
-    <string name="app_name">Scrolless</string>
-    <string name="accessibility_service_description">تكتشف هذه الخدمة فتح Reels وShorts وTikTok وFacebook Reels حتى يتمكن Scrolless من حظرها إذا فعّلت ذلك.</string>
+    <string name="app_name">Unreel</string>
+    <string name="accessibility_service_description">تكتشف هذه الخدمة فتح Reels وShorts وTikTok وFacebook Reels حتى يتمكن Unreel من حظرها إذا فعّلت ذلك.</string>
     <string name="tiktok_blocked_title">فيديوهات TikTok محظورة</string>
     <string name="tiktok_blocked_description">استخدم علامات التبويب أدناه لفتح صندوق الوارد أو الملف الشخصي.</string>
 </resources>

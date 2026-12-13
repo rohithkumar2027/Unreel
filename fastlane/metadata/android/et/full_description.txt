@@ -1,6 +1,6 @@
 Reklaamideta. Jälgimiseta. Täielikult avatud lähtekoodiga.
 
-Scrolless aitab sul vähendada lühivideote vaatamist rakendustes TikTok, Instagram Reels, YouTube Shorts, Facebook Reels ja Snapchat, samal ajal kui ülejäänud rakendus töötab edasi. Veeda vähem aega lõputute voogude kerimisel, püsi keskendunud ja võta oma ekraaniaeg tagasi – kontot pole vaja.
+Unreel aitab sul vähendada lühivideote vaatamist rakendustes TikTok, Instagram Reels, YouTube Shorts, Facebook Reels ja Snapchat, samal ajal kui ülejäänud rakendus töötab edasi. Veeda vähem aega lõputute voogude kerimisel, püsi keskendunud ja võta oma ekraaniaeg tagasi – kontot pole vaja.
 
 Vali, kuidas blokeerida
 • Blokeeri kõik: sulgeb lühivideovood kohe, kui need avanevad.
@@ -22,12 +22,12 @@ Toetatud rakendused
 TikTok, TikTok Lite, Instagram Reels, YouTube Shorts, Facebook Reels, Facebook Lite ja Snapchat.
 
 Privaatne algusest peale
-Scrollessil pole reklaame, analüütikat ega jälgimist ning see ei vaja kontot. Sinu kasutusajalugu jääb sinu telefoni ja kood on kõigile kontrollimiseks avatud.
+Unreelil pole reklaame, analüütikat ega jälgimist ning see ei vaja kontot. Sinu kasutusajalugu jääb sinu telefoni ja kood on kõigile kontrollimiseks avatud.
 
 Juurdepääsetavuse luba
-Scrolless kasutab juurdepääsetavuse teenust ainult toetatud lühivideokuvade tuvastamiseks ja sinu blokeerimisreeglite rakendamiseks. See ei salvesta, talleta ega saada sinu ekraani sisu. Kõik toimub sinu seadmes.
+Unreel kasutab juurdepääsetavuse teenust ainult toetatud lühivideokuvade tuvastamiseks ja sinu blokeerimisreeglite rakendamiseks. See ei salvesta, talleta ega saada sinu ekraani sisu. Kõik toimub sinu seadmes.
 
 Vähem mõttetut kerimist, üks kerimine korraga.
 
-Lähtekood: https://github.com/DuarteBarbosaDev/Scrolless
+Lähtekood: https://github.com/rohithkumar2027/Unreel
 Ikoonid: Icons8

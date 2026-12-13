@@ -1,6 +1,6 @@
 Nincsenek hirdetések. Nincs követés. Teljesen nyílt forráskódú.
 
-A Scrolless segít kevesebb rövid videót nézni a TikTok, Instagram Reels, YouTube Shorts, Facebook Reels és Snapchat alkalmazásban, miközben az appok többi része ugyanúgy működik. Tölts kevesebb időt a végtelen hírfolyamokban, maradj fókuszban, és vedd vissza az irányítást a képernyőidőd felett – fiók nélkül.
+A Unreel segít kevesebb rövid videót nézni a TikTok, Instagram Reels, YouTube Shorts, Facebook Reels és Snapchat alkalmazásban, miközben az appok többi része ugyanúgy működik. Tölts kevesebb időt a végtelen hírfolyamokban, maradj fókuszban, és vedd vissza az irányítást a képernyőidőd felett – fiók nélkül.
 
 Válaszd ki, hogyan blokkolsz
 • Összes blokkolása: bezárja a rövidvideó-hírfolyamokat, amint megnyílnak.
@@ -22,12 +22,12 @@ Támogatott alkalmazások
 TikTok, TikTok Lite, Instagram Reels, YouTube Shorts, Facebook Reels, Facebook Lite és Snapchat.
 
 Adatvédelem alapból
-A Scrolless nem tartalmaz hirdetéseket, analitikát vagy követést, és nem kell hozzá fiók. A használati előzményeid a telefonodon maradnak, a kód pedig nyílt, így bárki ellenőrizheti.
+A Unreel nem tartalmaz hirdetéseket, analitikát vagy követést, és nem kell hozzá fiók. A használati előzményeid a telefonodon maradnak, a kód pedig nyílt, így bárki ellenőrizheti.
 
 Kisegítő lehetőségek engedély
-A Scrolless a kisegítő lehetőségeket kizárólag a támogatott rövidvideó-képernyők felismerésére és a blokkolási szabályaid alkalmazására használja. Nem rögzíti, nem tárolja és nem küldi el a képernyőd tartalmát. Minden az eszközödön történik.
+A Unreel a kisegítő lehetőségeket kizárólag a támogatott rövidvideó-képernyők felismerésére és a blokkolási szabályaid alkalmazására használja. Nem rögzíti, nem tárolja és nem küldi el a képernyőd tartalmát. Minden az eszközödön történik.
 
 Kevesebb céltalan görgetés, mindig eggyel kevesebb.
 
-Forráskód: https://github.com/DuarteBarbosaDev/Scrolless
+Forráskód: https://github.com/rohithkumar2027/Unreel
 Ikonok: Icons8

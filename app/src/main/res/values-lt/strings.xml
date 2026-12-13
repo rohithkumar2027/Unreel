@@ -16,8 +16,8 @@
   ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <resources>
-    <string name="app_name">Scrolless</string>
-    <string name="accessibility_service_description">Ši paslauga aptinka, kai atidaromi Reels, Shorts, TikTok ir Facebook Reels, kad Scrolless galėtų juos užblokuoti, jei taip nustatyta.</string>
+    <string name="app_name">Unreel</string>
+    <string name="accessibility_service_description">Ši paslauga aptinka, kai atidaromi Reels, Shorts, TikTok ir Facebook Reels, kad Unreel galėtų juos užblokuoti, jei taip nustatyta.</string>
     <string name="tiktok_blocked_title">TikTok vaizdo įrašai užblokuoti</string>
     <string name="tiktok_blocked_description">Naudokite toliau esančius skirtukus, kad atidarytumėte gautuosius arba profilį.</string>
 </resources>

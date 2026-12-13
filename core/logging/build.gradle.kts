@@ -20,7 +20,7 @@ plugins {
 }
 
 android {
-    namespace = "com.scrolless.app.core.logging"
+    namespace = "com.unreel.app.core.logging"
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17

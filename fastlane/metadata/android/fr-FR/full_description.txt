@@ -1,6 +1,6 @@
 Sans publicité. Sans pistage. Entièrement open source.
 
-Scrolless vous aide à regarder moins de vidéos courtes sur TikTok, Instagram Reels, YouTube Shorts, Facebook Reels et Snapchat, tout en laissant le reste de chaque application fonctionner normalement. Passez moins de temps sur les fils sans fin, restez concentré et reprenez le contrôle de votre temps d'écran, sans aucun compte.
+Unreel vous aide à regarder moins de vidéos courtes sur TikTok, Instagram Reels, YouTube Shorts, Facebook Reels et Snapchat, tout en laissant le reste de chaque application fonctionner normalement. Passez moins de temps sur les fils sans fin, restez concentré et reprenez le contrôle de votre temps d'écran, sans aucun compte.
 
 Choisissez votre mode de blocage
 • Bloquer tout : ferme les fils de vidéos courtes dès leur ouverture.
@@ -22,12 +22,12 @@ Applications prises en charge
 TikTok, TikTok Lite, Instagram Reels, YouTube Shorts, Facebook Reels, Facebook Lite et Snapchat.
 
 Confidentiel par conception
-Scrolless n'a ni publicité, ni statistiques, ni pistage, et ne nécessite aucun compte. Votre historique d'utilisation reste sur votre téléphone, et le code est ouvert pour que chacun puisse le vérifier.
+Unreel n'a ni publicité, ni statistiques, ni pistage, et ne nécessite aucun compte. Votre historique d'utilisation reste sur votre téléphone, et le code est ouvert pour que chacun puisse le vérifier.
 
 Autorisation d'accessibilité
-Scrolless utilise l'accessibilité uniquement pour détecter les écrans de vidéos courtes pris en charge et appliquer vos règles de blocage. Il n'enregistre, ne stocke et n'envoie pas le contenu de votre écran. Tout se passe sur votre appareil.
+Unreel utilise l'accessibilité uniquement pour détecter les écrans de vidéos courtes pris en charge et appliquer vos règles de blocage. Il n'enregistre, ne stocke et n'envoie pas le contenu de votre écran. Tout se passe sur votre appareil.
 
 Réduisez le défilement machinal, un scroll de moins à la fois.
 
-Code source : https://github.com/DuarteBarbosaDev/Scrolless
+Code source : https://github.com/rohithkumar2027/Unreel
 Icônes par Icons8

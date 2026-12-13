@@ -16,8 +16,8 @@
   ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <resources>
-    <string name="app_name">Scrolless</string>
-    <string name="accessibility_service_description">השירות מזהה מתי נפתחים Reels, Shorts, TikTok ו-Facebook Reels, כדי ש-Scrolless יוכל לחסום אותם בהתאם להגדרות שלכם.</string>
+    <string name="app_name">Unreel</string>
+    <string name="accessibility_service_description">השירות מזהה מתי נפתחים Reels, Shorts, TikTok ו-Facebook Reels, כדי ש-Unreel יוכל לחסום אותם בהתאם להגדרות שלכם.</string>
     <string name="tiktok_blocked_title">סרטוני TikTok חסומים</string>
     <string name="tiktok_blocked_description">השתמשו בכרטיסיות שלמטה כדי לפתוח את תיבת הדואר הנכנס או את הפרופיל.</string>
 </resources>

@@ -1,6 +1,6 @@
 Fără reclame. Fără urmărire. Complet open source.
 
-Scrolless te ajută să reduci videoclipurile scurte din TikTok, Instagram Reels, YouTube Shorts, Facebook Reels și Snapchat, în timp ce restul fiecărei aplicații funcționează în continuare. Petrece mai puțin timp în feeduri nesfârșite, rămâi concentrat și recâștigă controlul asupra timpului petrecut pe ecran, fără să ai nevoie de cont.
+Unreel te ajută să reduci videoclipurile scurte din TikTok, Instagram Reels, YouTube Shorts, Facebook Reels și Snapchat, în timp ce restul fiecărei aplicații funcționează în continuare. Petrece mai puțin timp în feeduri nesfârșite, rămâi concentrat și recâștigă controlul asupra timpului petrecut pe ecran, fără să ai nevoie de cont.
 
 Alege cum blochezi
 • Blochează tot: închide feedurile cu videoclipuri scurte imediat ce se deschid.
@@ -22,12 +22,12 @@ Aplicații compatibile
 TikTok, TikTok Lite, Instagram Reels, YouTube Shorts, Facebook Reels, Facebook Lite și Snapchat.
 
 Confidențialitate din start
-Scrolless nu are reclame, analize sau urmărire și nu necesită cont. Istoricul de utilizare rămâne pe telefonul tău, iar codul este deschis, așa că oricine îl poate verifica.
+Unreel nu are reclame, analize sau urmărire și nu necesită cont. Istoricul de utilizare rămâne pe telefonul tău, iar codul este deschis, așa că oricine îl poate verifica.
 
 Permisiunea de accesibilitate
-Scrolless folosește accesibilitatea doar pentru a detecta ecranele compatibile cu videoclipuri scurte și pentru a aplica regulile tale de blocare. Nu înregistrează, nu stochează și nu trimite conținutul ecranului tău. Totul se întâmplă pe dispozitivul tău.
+Unreel folosește accesibilitatea doar pentru a detecta ecranele compatibile cu videoclipuri scurte și pentru a aplica regulile tale de blocare. Nu înregistrează, nu stochează și nu trimite conținutul ecranului tău. Totul se întâmplă pe dispozitivul tău.
 
 Mai puțin scroll fără rost, de fiecare dată cu un scroll mai puțin.
 
-Cod sursă: https://github.com/DuarteBarbosaDev/Scrolless
+Cod sursă: https://github.com/rohithkumar2027/Unreel
 Pictograme de la Icons8

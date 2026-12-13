@@ -1,6 +1,6 @@
 无广告。无跟踪。完全开源。
 
-Scrolless 帮你减少在 TikTok、Instagram Reels、YouTube Shorts、Facebook Reels 和 Snapchat 中刷短视频，同时应用的其他功能照常可用。少花时间在无尽的信息流上，保持专注，夺回你的屏幕时间，而且无需注册账号。
+Unreel 帮你减少在 TikTok、Instagram Reels、YouTube Shorts、Facebook Reels 和 Snapchat 中刷短视频，同时应用的其他功能照常可用。少花时间在无尽的信息流上，保持专注，夺回你的屏幕时间，而且无需注册账号。
 
 选择屏蔽方式
 • 全部屏蔽：短视频信息流一打开就立即关闭。
@@ -22,12 +22,12 @@ Scrolless 帮你减少在 TikTok、Instagram Reels、YouTube Shorts、Facebook R
 TikTok、TikTok Lite、Instagram Reels、YouTube Shorts、Facebook Reels、Facebook Lite 和 Snapchat。
 
 隐私至上
-Scrolless 没有广告、分析或跟踪，也无需账号。你的使用记录只保存在手机上，代码公开，任何人都可以查看。
+Unreel 没有广告、分析或跟踪，也无需账号。你的使用记录只保存在手机上，代码公开，任何人都可以查看。
 
 无障碍权限
-Scrolless 仅使用无障碍功能来检测受支持的短视频界面并执行你的屏蔽规则。它不会录制、存储或发送你的屏幕内容。一切都在你的设备上完成。
+Unreel 仅使用无障碍功能来检测受支持的短视频界面并执行你的屏蔽规则。它不会录制、存储或发送你的屏幕内容。一切都在你的设备上完成。
 
 减少无意识的刷屏，每次少刷一点。
 
-源代码：https://github.com/DuarteBarbosaDev/Scrolless
+源代码：https://github.com/rohithkumar2027/Unreel
 图标来源：Icons8

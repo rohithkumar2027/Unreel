@@ -1,6 +1,6 @@
 Walang ads. Walang tracking. Ganap na open source.
 
-Tinutulungan ka ng Scrolless na bawasan ang panonood ng maiikling video sa TikTok, Instagram Reels, YouTube Shorts, Facebook Reels at Snapchat, habang gumagana pa rin ang iba pang bahagi ng bawat app. Gumugol ng mas kaunting oras sa walang katapusang feed, manatiling nakatutok at bawiin ang iyong screen time, nang hindi kailangan ng account.
+Tinutulungan ka ng Unreel na bawasan ang panonood ng maiikling video sa TikTok, Instagram Reels, YouTube Shorts, Facebook Reels at Snapchat, habang gumagana pa rin ang iba pang bahagi ng bawat app. Gumugol ng mas kaunting oras sa walang katapusang feed, manatiling nakatutok at bawiin ang iyong screen time, nang hindi kailangan ng account.
 
 Piliin kung paano mag-block
 • I-block lahat: agad na isinasara ang mga feed ng maiikling video pagkabukas ng mga ito.
@@ -22,12 +22,12 @@ Mga suportadong app
 TikTok, TikTok Lite, Instagram Reels, YouTube Shorts, Facebook Reels, Facebook Lite at Snapchat.
 
 Pribado mula sa disenyo
-Walang ads, analytics o tracking ang Scrolless, at hindi ito nangangailangan ng account. Nananatili sa iyong phone ang history ng paggamit mo, at bukas ang code para masuri ng kahit sino.
+Walang ads, analytics o tracking ang Unreel, at hindi ito nangangailangan ng account. Nananatili sa iyong phone ang history ng paggamit mo, at bukas ang code para masuri ng kahit sino.
 
 Pahintulot sa Accessibility
-Ginagamit lang ng Scrolless ang Accessibility para matukoy ang mga suportadong screen ng maiikling video at ilapat ang iyong mga panuntunan sa pag-block. Hindi nito nire-record, iniimbak o ipinapadala ang nilalaman ng iyong screen. Lahat ay nangyayari sa iyong device.
+Ginagamit lang ng Unreel ang Accessibility para matukoy ang mga suportadong screen ng maiikling video at ilapat ang iyong mga panuntunan sa pag-block. Hindi nito nire-record, iniimbak o ipinapadala ang nilalaman ng iyong screen. Lahat ay nangyayari sa iyong device.
 
 Bawasan ang walang-isip na pag-scroll, paisa-isang scroll.
 
-Source code: https://github.com/DuarteBarbosaDev/Scrolless
+Source code: https://github.com/rohithkumar2027/Unreel
 Mga icon mula sa Icons8

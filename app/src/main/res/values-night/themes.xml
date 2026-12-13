@@ -16,5 +16,5 @@
   ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <resources>
-    <style name="Base.Theme.Scrolless" parent="android:Theme.Material.NoActionBar" />
+    <style name="Base.Theme.Unreel" parent="android:Theme.Material.NoActionBar" />
 </resources>

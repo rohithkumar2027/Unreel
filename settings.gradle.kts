@@ -60,7 +60,7 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Scrolless"
+rootProject.name = "Unreel"
 include(
     ":app",
     ":core:data",

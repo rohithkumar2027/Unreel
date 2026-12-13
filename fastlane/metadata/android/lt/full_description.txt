@@ -1,6 +1,6 @@
 Jokių reklamų. Jokio sekimo. Visiškai atvirasis kodas.
 
-Scrolless padeda sumažinti trumpųjų vaizdo įrašų žiūrėjimą programėlėse TikTok, Instagram Reels, YouTube Shorts, Facebook Reels ir Snapchat, o visa kita programėlėse veikia kaip įprasta. Praleiskite mažiau laiko begaliniuose srautuose, išlaikykite dėmesį ir susigrąžinkite savo ekrano laiką – paskyros nereikia.
+Unreel padeda sumažinti trumpųjų vaizdo įrašų žiūrėjimą programėlėse TikTok, Instagram Reels, YouTube Shorts, Facebook Reels ir Snapchat, o visa kita programėlėse veikia kaip įprasta. Praleiskite mažiau laiko begaliniuose srautuose, išlaikykite dėmesį ir susigrąžinkite savo ekrano laiką – paskyros nereikia.
 
 Pasirinkite, kaip blokuoti
 • Blokuoti viską: uždaro trumpųjų vaizdo įrašų srautus vos jiems atsidarius.
@@ -22,12 +22,12 @@ Palaikomos programėlės
 TikTok, TikTok Lite, Instagram Reels, YouTube Shorts, Facebook Reels, Facebook Lite ir Snapchat.
 
 Privatumas – nuo pat pradžių
-Scrolless neturi reklamų, analitikos ar sekimo ir nereikalauja paskyros. Jūsų naudojimo istorija lieka jūsų telefone, o kodas atviras – kiekvienas gali jį patikrinti.
+Unreel neturi reklamų, analitikos ar sekimo ir nereikalauja paskyros. Jūsų naudojimo istorija lieka jūsų telefone, o kodas atviras – kiekvienas gali jį patikrinti.
 
 Pritaikymo neįgaliesiems leidimas
-Scrolless naudoja pritaikymo neįgaliesiems paslaugą tik palaikomiems trumpųjų vaizdo įrašų ekranams aptikti ir jūsų blokavimo taisyklėms taikyti. Ji neįrašo, nesaugo ir nesiunčia jūsų ekrano turinio. Viskas vyksta jūsų įrenginyje.
+Unreel naudoja pritaikymo neįgaliesiems paslaugą tik palaikomiems trumpųjų vaizdo įrašų ekranams aptikti ir jūsų blokavimo taisyklėms taikyti. Ji neįrašo, nesaugo ir nesiunčia jūsų ekrano turinio. Viskas vyksta jūsų įrenginyje.
 
 Mažiau beprasmio slinkimo – vis vienu slinkimu mažiau.
 
-Šaltinio kodas: https://github.com/DuarteBarbosaDev/Scrolless
+Šaltinio kodas: https://github.com/rohithkumar2027/Unreel
 Piktogramos: Icons8

@@ -16,8 +16,8 @@
   ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <resources>
-    <string name="accessibility_service_description">บริการนี้ตรวจจับเมื่อมีการเปิด Reels, Shorts, TikTok และ Facebook Reels เพื่อให้ Scrolless บล็อกได้ตามที่ตั้งค่าไว้</string>
-    <string name="app_name">Scrolless</string>
+    <string name="accessibility_service_description">บริการนี้ตรวจจับเมื่อมีการเปิด Reels, Shorts, TikTok และ Facebook Reels เพื่อให้ Unreel บล็อกได้ตามที่ตั้งค่าไว้</string>
+    <string name="app_name">Unreel</string>
     <string name="tiktok_blocked_title">วิดีโอ TikTok ถูกบล็อกอยู่</string>
     <string name="tiktok_blocked_description">ใช้แท็บด้านล่างเพื่อเปิดกล่องข้อความหรือโปรไฟล์</string>
 </resources>

@@ -16,8 +16,8 @@
   ~ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 -->
 <resources>
-    <string name="app_name">Scrolless</string>
-    <string name="accessibility_service_description">Denne tjeneste registrerer, når Reels, Shorts, TikTok og Facebook Reels åbnes, så Scrolless kan blokere dem, hvis det er indstillet.</string>
+    <string name="app_name">Unreel</string>
+    <string name="accessibility_service_description">Denne tjeneste registrerer, når Reels, Shorts, TikTok og Facebook Reels åbnes, så Unreel kan blokere dem, hvis det er indstillet.</string>
     <string name="tiktok_blocked_title">TikTok-videoer er blokeret</string>
     <string name="tiktok_blocked_description">Brug fanerne nedenfor til at åbne Indbakke eller Profil.</string>
 </resources>

@@ -1,6 +1,6 @@
 広告なし。トラッキングなし。完全オープンソース。
 
-Scrollessは、TikTok、Instagram Reels、YouTube Shorts、Facebook Reels、Snapchatのショート動画を減らすためのアプリです。アプリのその他の機能はそのまま使えます。終わりのないフィードに費やす時間を減らし、集中力を保ち、スクリーンタイムを取り戻しましょう。アカウント登録は不要です。
+Unreelは、TikTok、Instagram Reels、YouTube Shorts、Facebook Reels、Snapchatのショート動画を減らすためのアプリです。アプリのその他の機能はそのまま使えます。終わりのないフィードに費やす時間を減らし、集中力を保ち、スクリーンタイムを取り戻しましょう。アカウント登録は不要です。
 
 ブロック方法を選ぶ
 • すべてブロック：ショート動画のフィードを開いた瞬間に閉じます。
@@ -22,12 +22,12 @@ Scrollessは、TikTok、Instagram Reels、YouTube Shorts、Facebook Reels、Snap
 TikTok、TikTok Lite、Instagram Reels、YouTube Shorts、Facebook Reels、Facebook Lite、Snapchat。
 
 プライバシー重視の設計
-Scrollessには広告、分析、トラッキングは一切なく、アカウントも不要です。利用履歴はスマートフォン内にとどまり、コードは誰でも確認できるよう公開されています。
+Unreelには広告、分析、トラッキングは一切なく、アカウントも不要です。利用履歴はスマートフォン内にとどまり、コードは誰でも確認できるよう公開されています。
 
 ユーザー補助の権限
-Scrollessはユーザー補助を、対応するショート動画画面の検出とブロックルールの適用にのみ使用します。画面の内容を記録、保存、送信することはありません。すべての処理は端末上で行われます。
+Unreelはユーザー補助を、対応するショート動画画面の検出とブロックルールの適用にのみ使用します。画面の内容を記録、保存、送信することはありません。すべての処理は端末上で行われます。
 
 無意識のスクロールを、ひとつずつ減らしていきましょう。
 
-ソースコード: https://github.com/DuarteBarbosaDev/Scrolless
+ソースコード: https://github.com/rohithkumar2027/Unreel
 アイコン提供: Icons8

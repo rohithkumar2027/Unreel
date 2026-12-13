@@ -1,6 +1,6 @@
 Không quảng cáo. Không theo dõi. Mã nguồn mở hoàn toàn.
 
-Scrolless giúp bạn bớt xem video ngắn trên TikTok, Instagram Reels, YouTube Shorts, Facebook Reels và Snapchat, trong khi các phần còn lại của mỗi ứng dụng vẫn hoạt động bình thường. Dành ít thời gian hơn cho những bảng tin vô tận, giữ tập trung và lấy lại thời gian sử dụng màn hình, không cần tài khoản.
+Unreel giúp bạn bớt xem video ngắn trên TikTok, Instagram Reels, YouTube Shorts, Facebook Reels và Snapchat, trong khi các phần còn lại của mỗi ứng dụng vẫn hoạt động bình thường. Dành ít thời gian hơn cho những bảng tin vô tận, giữ tập trung và lấy lại thời gian sử dụng màn hình, không cần tài khoản.
 
 Chọn cách chặn
 • Chặn tất cả: đóng bảng tin video ngắn ngay khi vừa mở.
@@ -22,12 +22,12 @@ Hiểu thói quen của bạn
 TikTok, TikTok Lite, Instagram Reels, YouTube Shorts, Facebook Reels, Facebook Lite và Snapchat.
 
 Riêng tư ngay từ thiết kế
-Scrolless không có quảng cáo, phân tích hay theo dõi, và không cần tài khoản. Lịch sử sử dụng của bạn chỉ nằm trên điện thoại, và mã nguồn được công khai để ai cũng có thể kiểm tra.
+Unreel không có quảng cáo, phân tích hay theo dõi, và không cần tài khoản. Lịch sử sử dụng của bạn chỉ nằm trên điện thoại, và mã nguồn được công khai để ai cũng có thể kiểm tra.
 
 Quyền trợ năng
-Scrolless chỉ dùng Trợ năng để phát hiện các màn hình video ngắn được hỗ trợ và áp dụng quy tắc chặn của bạn. Ứng dụng không ghi lại, lưu trữ hay gửi nội dung màn hình của bạn. Mọi thứ đều diễn ra trên thiết bị của bạn.
+Unreel chỉ dùng Trợ năng để phát hiện các màn hình video ngắn được hỗ trợ và áp dụng quy tắc chặn của bạn. Ứng dụng không ghi lại, lưu trữ hay gửi nội dung màn hình của bạn. Mọi thứ đều diễn ra trên thiết bị của bạn.
 
 Bớt lướt vô thức, từng chút một.
 
-Mã nguồn: https://github.com/DuarteBarbosaDev/Scrolless
+Mã nguồn: https://github.com/rohithkumar2027/Unreel
 Biểu tượng bởi Icons8

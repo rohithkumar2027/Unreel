@@ -8,7 +8,7 @@ import build
 cmaps = {name: set(TTFont(os.path.join(HERE, 'fonts', f + '.ttf')).getBestCmap()) for name, f in build.FONTS}
 missing = {}
 for loc, lines in build.COPY.items():
-    text = ''.join(lines) + 'Scrolless'
+    text = ''.join(lines) + 'Unreel'
     stack = set(build.font_names(loc, 'Display') + build.font_names(loc, 'Body'))
     for ch in set(text):
         if ch.isspace() or unicodedata.category(ch) in ('Cf',):

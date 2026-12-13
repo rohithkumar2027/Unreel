@@ -113,7 +113,7 @@ def text_block(locale, headline, subtitle, left, top, width, height, hs, ss, hmi
     return block, js
 
 
-LOGO = f'<div class="logo"><img src="file://{ROOT}/assets/logo.png"><span>Scrolless</span></div>'
+LOGO = f'<div class="logo"><img src="file://{ROOT}/assets/logo.png"><span>Unreel</span></div>'
 
 
 def raw_path(locale, index):
@@ -192,7 +192,7 @@ def screenshot_html(locale, index):
 def feature_html(locale):
     c = COPY[locale]
     text, js = text_block(locale, c[14], c[15], 64, 118, 480, 270, 92, 34, 44, 22, 72, physical=True)
-    wordmark = '<div class="wordmark"><span>Scrolless</span></div>'
+    wordmark = '<div class="wordmark"><span>Unreel</span></div>'
     body = f'<img src="file://{ROOT}/assets/feature-bg.png" style="position:absolute;inset:0;width:1024px;height:500px">' + wordmark + text
     return page(locale, body, 1024, 500, js)
 

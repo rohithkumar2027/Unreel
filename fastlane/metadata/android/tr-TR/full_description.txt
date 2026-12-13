@@ -1,6 +1,6 @@
 Reklam yok. Takip yok. Tamamen açık kaynak.
 
-Scrolless; TikTok, Instagram Reels, YouTube Shorts, Facebook Reels ve Snapchat'teki kısa videoları azaltmana yardımcı olur, uygulamaların geri kalanı ise çalışmaya devam eder. Sonsuz akışlarda daha az vakit geçir, odaklan ve ekran süreni geri al; üstelik hesap gerekmez.
+Unreel; TikTok, Instagram Reels, YouTube Shorts, Facebook Reels ve Snapchat'teki kısa videoları azaltmana yardımcı olur, uygulamaların geri kalanı ise çalışmaya devam eder. Sonsuz akışlarda daha az vakit geçir, odaklan ve ekran süreni geri al; üstelik hesap gerekmez.
 
 Engelleme şeklini seç
 • Tümünü engelle: Kısa video akışlarını açılır açılmaz kapatır.
@@ -22,12 +22,12 @@ Desteklenen uygulamalar
 TikTok, TikTok Lite, Instagram Reels, YouTube Shorts, Facebook Reels, Facebook Lite ve Snapchat.
 
 Gizlilik odaklı tasarım
-Scrolless'ta reklam, analiz veya takip yoktur ve hesap gerekmez. Kullanım geçmişin telefonunda kalır; kod ise herkesin incelemesine açıktır.
+Unreel'ta reklam, analiz veya takip yoktur ve hesap gerekmez. Kullanım geçmişin telefonunda kalır; kod ise herkesin incelemesine açıktır.
 
 Erişilebilirlik izni
-Scrolless, Erişilebilirlik iznini yalnızca desteklenen kısa video ekranlarını algılamak ve engelleme kurallarını uygulamak için kullanır. Ekran içeriğini kaydetmez, saklamaz veya göndermez. Her şey cihazında gerçekleşir.
+Unreel, Erişilebilirlik iznini yalnızca desteklenen kısa video ekranlarını algılamak ve engelleme kurallarını uygulamak için kullanır. Ekran içeriğini kaydetmez, saklamaz veya göndermez. Her şey cihazında gerçekleşir.
 
 Bilinçsiz kaydırmayı azalt, her seferinde bir kaydırma daha az.
 
-Kaynak kodu: https://github.com/DuarteBarbosaDev/Scrolless
+Kaynak kodu: https://github.com/rohithkumar2027/Unreel
 Simgeler: Icons8

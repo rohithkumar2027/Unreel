@@ -23,7 +23,7 @@ plugins {
 }
 
 android {
-    namespace = "com.scrolless.app.feature.home"
+    namespace = "com.unreel.app.feature.home"
 
     defaultConfig {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
