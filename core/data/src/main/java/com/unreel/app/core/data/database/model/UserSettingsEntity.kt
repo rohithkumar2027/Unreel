@@ -57,7 +57,7 @@ data class UserSettingsEntity(
     @ColumnInfo(name = "review_prompt_last_attempt_at", defaultValue = "0") val reviewPromptLastAttemptAt: Long = 0L,
     @ColumnInfo(name = "pause_duration_millis", defaultValue = "300000") val pauseDurationMillis: Long = 5 * 60 * 1000L,
     @ColumnInfo(name = "include_stories", defaultValue = "0") val includeStories: Boolean = false,
-    @ColumnInfo(name = "except_reels_sent_by_dm", defaultValue = "0") val allowVideosSentByDm: Boolean = false,
+    @ColumnInfo(name = "except_reels_sent_by_dm", defaultValue = "0") val allowVideosSentByDm: Boolean = true,
     @ColumnInfo(name = "has_seen_background_setup", defaultValue = "0") val hasSeenBackgroundSetup: Boolean = false,
     @ColumnInfo(name = "blocked_hours", defaultValue = "0") val blockedHours: Long = 0L,
     @ColumnInfo(name = "hide_short_form_tabs", defaultValue = "1") val hideShortFormTabs: Boolean = true,

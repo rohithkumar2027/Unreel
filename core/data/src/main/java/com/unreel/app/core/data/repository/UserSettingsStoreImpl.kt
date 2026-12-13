@@ -55,7 +55,7 @@ class UserSettingsStoreImpl @Inject constructor(private val userSettingsDao: Use
     private val _pauseDuration = MutableStateFlow(5 * 60 * 1000L)
     private val _includeStories = MutableStateFlow(false)
     private val _hideShortFormTabs = MutableStateFlow(true)
-    private val _allowVideosSentByDm = MutableStateFlow(false)
+    private val _allowVideosSentByDm = MutableStateFlow(true)
 
     init {
         coroutineScope.launch {

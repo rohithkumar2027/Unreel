@@ -153,6 +153,14 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
         )
     }
 
+    /** During locked time, keeps a reel opened from a DM on screen alone: no scrolling to other reels. */
+    private val dmReelLock by lazy {
+        DmReelLock(service = this, windowAttached = { isWindowAttachedCoverAllowed })
+    }
+
+    /** When the DM reel lock last sent the user back, so a second Back is not pressed for the same move. */
+    private var lastDmLockBackAtMillis = 0L
+
     /** Hides the Reels / Shorts tab buttons inside supported apps when the user wants them gone. */
     private val shortFormTabHider by lazy {
         ShortFormTabHider(service = this, windowAttached = { isWindowAttachedCoverAllowed })
@@ -216,6 +224,10 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
                 isPauseActive(),
                 session.blockingSuppressed,
             )
+            // During locked time a reel sent in a DM may stay open, but only on its own.
+            if (session.blockingSuppressed && !isPauseActive()) {
+                serviceScope.launch { updateDmReelLock(session, blockingManager.shouldBlockContent()) }
+            }
             mainHandler.postDelayed(videoCheckRunnable, 1000)
         } else {
             Timber.v("Periodic check running: elapsed=%d ms", elapsed)
@@ -329,6 +341,7 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
         // A window cover can outlive tracking while its parent animates away. Screen-off clears it.
         if (!powerManager.isInteractive) blockedContentOverlayManager.hide()
         shortFormTabHider.hide()
+        dmReelLock.release()
         if (contentSession == null && currentForegroundBrainRotApp == null) {
             return
         }
@@ -428,6 +441,11 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
                 blockedContentOverlayManager.hide()
             }
         }
+
+        // Keep the DM reel lock over the player (the keyboard can move it), or drop it once the reel is no longer a DM reel.
+        if (dmReelLock.isEngaged) {
+            if (viewingSession?.blockingSuppressed == true) dmReelLock.refresh() else dmReelLock.release()
+        }
     }
 
     /** Records when the user opens or leaves a monitored app and adjusts tracking accordingly. */
@@ -469,6 +487,7 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
         mainHandler.removeCallbacks(coveredContentCheck)
         blockedContentOverlayManager.hide()
         shortFormTabHider.hide()
+        dmReelLock.release()
         timerOverlayManager.cleanup()
         serviceScope.cancel()
     }
@@ -526,6 +545,8 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
                 enforceBlocking(session)
                 return@launch
             }
+
+            updateDmReelLock(session, shouldBlock)
 
             // Viewing is allowed now, so remove any cover kept from an earlier visit.
             if (session.app.coverDetector != null) {
@@ -594,6 +615,7 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
         contentSession = null
         val hadCover = session?.content?.cover != null
         val finished = session?.finish(System.currentTimeMillis())
+        dmReelLock.release()
         stopPeriodicCheck()
         mainHandler.removeCallbacks(coveredContentCheck)
         // Keep an attached cover during app switching, but remove it when changing screens in the app.
@@ -648,7 +670,25 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
         val sourceBounds = android.graphics.Rect().also(source::getBoundsInScreen)
         val screenHeight = resources.displayMetrics.heightPixels
         if (screenHeight <= 0 || sourceBounds.height() < screenHeight * MIN_REEL_PLAYER_HEIGHT_FRACTION) return
+        if (dmReelLock.isScrollAway(source)) {
+            // The user got past the lock to another reel: during locked time only the friend's reel may play.
+            Timber.i("Scrolled away from the DM reel during locked time; going back to the chat")
+            dmReelLock.release()
+            lastDmLockBackAtMillis = System.currentTimeMillis()
+            performGlobalAction(GLOBAL_ACTION_BACK)
+            return
+        }
         countWatchedReel(session.app.packageId)
+    }
+
+    /**
+     * Engages the DM reel lock when [session] shows a reel sent in an Instagram DM and the user's
+     * schedule or limit would otherwise block it right now ([wouldBlock]). Otherwise releases it.
+     */
+    private fun updateDmReelLock(session: ContentSession, wouldBlock: Boolean) {
+        if (viewingSession !== session) return
+        val lock = wouldBlock && session.blockingSuppressed && !isPauseActive() && session.app.app == BlockableApp.REELS
+        if (lock) dmReelLock.engage(session.app) else dmReelLock.release()
     }
 
     private fun countWatchedReel(packageId: String) {
@@ -677,7 +717,11 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
     private suspend fun enforceBlocking(session: ContentSession) {
         if (viewingSession !== session || isBlockingSuppressed) return
         when (val action = session.content.blockAction) {
-            is ContentBlockAction.PerformGlobalAction -> performGlobalAction(action.action)
+            is ContentBlockAction.PerformGlobalAction -> {
+                // The DM reel lock may have just pressed Back for this same move; a second Back would leave the chat.
+                if (System.currentTimeMillis() - lastDmLockBackAtMillis < DM_LOCK_BACK_GUARD_MS) return
+                performGlobalAction(action.action)
+            }
 
             ContentBlockAction.CoverVideoRegion -> {
                 // The user may have switched apps while we were waiting for the blocking decision.
@@ -813,6 +857,9 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
 
         /** How long after connecting the service will bring the app back if it was waiting. */
         val WAITING_FOR_ACCESSIBILITY_WINDOW = 5.seconds
+
+        /** After the DM reel lock presses Back, ignore another Back request for this long. */
+        const val DM_LOCK_BACK_GUARD_MS = 1_500L
 
         /** Scroll events closer together than this belong to the same swipe. */
         const val REEL_SWIPE_DEBOUNCE_MS = 700L

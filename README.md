@@ -24,6 +24,11 @@ Since the app requires accessibility permissions, which can have sketchy uses, U
   through it. The count starts when you open the app and keeps going while it sits in the background; it only resets
   when you close the app from the Recents screen. Each app (Instagram, YouTube, TikTok, …) has its own count.
 
+- **Reels from friends, nothing more** *(new)*
+  During locked time you can still open a reel a friend sent you in an Instagram DM, but only that reel. Swipes
+  over it are blocked (taps on like, share, mute, etc. still work), and if you reach another reel anyway you are
+  sent back to the chat. Controlled by **Settings → Videos sent in DMs** (on by default).
+
 - **Block All**  
   Instantly block access to all supported platforms, including Instagram Reels, TikTok, YouTube Shorts, and Facebook Reels.
 
@@ -83,3 +88,4 @@ licensed under the [GNU GPL v3](LICENSE). Changes from the original:
 - Renamed the app to Unreel (package `com.unreel.app`).
 - Added the option to hide the Reels / Shorts navigation tabs.
 - Replaced the draggable timer with a reel counter pinned to the top of the video.
+- During locked time, a reel sent in an Instagram DM can be watched on its own, without scrolling to other reels.

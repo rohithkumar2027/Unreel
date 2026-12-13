@@ -85,7 +85,7 @@ class SettingsViewModel @Inject constructor(private val userSettingsStore: UserS
 data class SettingsUiState(
     val includeStories: Boolean = false,
     val pauseDurationMinutes: Int = 5,
-    val allowVideosSentByDm: Boolean = false,
+    val allowVideosSentByDm: Boolean = true,
     val timerOverlayEnabled: Boolean = true,
     val hideShortFormTabs: Boolean = true,
 )
