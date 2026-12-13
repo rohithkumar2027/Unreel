@@ -21,8 +21,10 @@ import androidx.room.RoomDatabase
 import androidx.room.TypeConverters
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.unreel.app.core.data.database.dao.ReelHistoryDao
 import com.unreel.app.core.data.database.dao.SessionSegmentDao
 import com.unreel.app.core.data.database.dao.UserSettingsDao
+import com.unreel.app.core.data.database.model.ReelCountEntity
 import com.unreel.app.core.data.database.model.SessionSegmentEntity
 import com.unreel.app.core.data.database.model.UserSettingsEntity
 
@@ -33,8 +35,9 @@ import com.unreel.app.core.data.database.model.UserSettingsEntity
     entities = [
         UserSettingsEntity::class,
         SessionSegmentEntity::class,
+        ReelCountEntity::class,
     ],
-    version = 14,
+    version = 15,
     exportSchema = false,
 )
 @TypeConverters(LocalDateTypeConverters::class, BlockableAppTypeConverters::class, LocalDateTimeTypeConverters::class)
@@ -42,6 +45,8 @@ abstract class UnreelDatabase : RoomDatabase() {
     abstract fun userSettingsDao(): UserSettingsDao
 
     abstract fun sessionSegmentDao(): SessionSegmentDao
+
+    abstract fun reelHistoryDao(): ReelHistoryDao
 
     companion object {
         val MIGRATION_2_3 = object : Migration(2, 3) {
@@ -323,6 +328,19 @@ abstract class UnreelDatabase : RoomDatabase() {
         val MIGRATION_13_14 = object : Migration(13, 14) {
             override fun migrate(db: SupportSQLiteDatabase) {
                 db.execSQL("ALTER TABLE user_settings ADD COLUMN hide_short_form_tabs INTEGER NOT NULL DEFAULT 1")
+            }
+        }
+        val MIGRATION_14_15 = object : Migration(14, 15) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE user_settings ADD COLUMN reel_history_enabled INTEGER NOT NULL DEFAULT 1")
+                db.execSQL("ALTER TABLE user_settings ADD COLUMN pause_countdown_seconds INTEGER NOT NULL DEFAULT 15")
+                db.execSQL("ALTER TABLE user_settings ADD COLUMN max_pauses_per_day INTEGER NOT NULL DEFAULT 3")
+                db.execSQL("ALTER TABLE user_settings ADD COLUMN pauses_used_day INTEGER NOT NULL DEFAULT 0")
+                db.execSQL("ALTER TABLE user_settings ADD COLUMN pauses_used_count INTEGER NOT NULL DEFAULT 0")
+                db.execSQL(
+                    "CREATE TABLE IF NOT EXISTS `reel_history` (`date` TEXT NOT NULL, `app` TEXT NOT NULL, " +
+                        "`count` INTEGER NOT NULL, PRIMARY KEY(`date`, `app`))",
+                )
             }
         }
     }

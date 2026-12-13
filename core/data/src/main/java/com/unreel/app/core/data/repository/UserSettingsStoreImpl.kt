@@ -28,6 +28,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -181,6 +182,22 @@ class UserSettingsStoreImpl @Inject constructor(private val userSettingsDao: Use
         _hideShortFormTabs.value = hidden
         userSettingsDao.setHideShortFormTabs(hidden)
     }
+
+    override fun getReelHistoryEnabled(): Flow<Boolean> = userSettingsDao.getReelHistoryEnabled().distinctUntilChanged()
+
+    override suspend fun setReelHistoryEnabled(enabled: Boolean) = userSettingsDao.setReelHistoryEnabled(enabled)
+
+    override fun getPauseCountdownSeconds(): Flow<Int> = userSettingsDao.getPauseCountdownSeconds().distinctUntilChanged()
+
+    override suspend fun setPauseCountdownSeconds(seconds: Int) = userSettingsDao.setPauseCountdownSeconds(seconds)
+
+    override fun getMaxPausesPerDay(): Flow<Int> = userSettingsDao.getMaxPausesPerDay().distinctUntilChanged()
+
+    override suspend fun setMaxPausesPerDay(max: Int) = userSettingsDao.setMaxPausesPerDay(max)
+
+    override fun getPausesUsedOn(epochDay: Long): Flow<Int> = userSettingsDao.getPausesUsedOn(epochDay).distinctUntilChanged()
+
+    override suspend fun recordPauseUsed(epochDay: Long) = userSettingsDao.recordPauseUsed(epochDay)
 
     override fun getFirstLaunchAt(): Flow<Long> = _firstLaunchAt
 

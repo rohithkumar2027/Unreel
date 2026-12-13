@@ -18,6 +18,7 @@ package com.unreel.app.feature.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.unreel.app.core.repository.ReelHistoryStore
 import com.unreel.app.core.repository.UserSettingsStore
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
@@ -28,9 +29,12 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 @HiltViewModel
-class SettingsViewModel @Inject constructor(private val userSettingsStore: UserSettingsStore) : ViewModel() {
+class SettingsViewModel @Inject constructor(
+    private val userSettingsStore: UserSettingsStore,
+    private val reelHistoryStore: ReelHistoryStore,
+) : ViewModel() {
 
-    val uiState: StateFlow<SettingsUiState> = combine(
+    private val baseState = combine(
         userSettingsStore.getPauseDuration(),
         userSettingsStore.getAllowVideosSentByDm(),
         userSettingsStore.getTimerOverlayEnabled(),
@@ -45,6 +49,19 @@ class SettingsViewModel @Inject constructor(private val userSettingsStore: UserS
             hideShortFormTabs = hideShortFormTabs,
         )
     }
+
+    val uiState: StateFlow<SettingsUiState> = combine(
+        baseState,
+        userSettingsStore.getReelHistoryEnabled(),
+        userSettingsStore.getPauseCountdownSeconds(),
+        userSettingsStore.getMaxPausesPerDay(),
+    ) { base, reelHistoryEnabled, pauseCountdownSeconds, maxPausesPerDay ->
+        base.copy(
+            reelHistoryEnabled = reelHistoryEnabled,
+            pauseCountdownSeconds = pauseCountdownSeconds,
+            maxPausesPerDay = maxPausesPerDay,
+        )
+    }
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.WhileSubscribed(5_000),
@@ -55,6 +72,22 @@ class SettingsViewModel @Inject constructor(private val userSettingsStore: UserS
         viewModelScope.launch {
             userSettingsStore.setIncludeStories(enabled)
         }
+    }
+
+    fun onReelHistoryEnabledChange(enabled: Boolean) {
+        viewModelScope.launch { userSettingsStore.setReelHistoryEnabled(enabled) }
+    }
+
+    fun onClearReelHistory() {
+        viewModelScope.launch { reelHistoryStore.clear() }
+    }
+
+    fun onPauseCountdownChange(seconds: Int) {
+        viewModelScope.launch { userSettingsStore.setPauseCountdownSeconds(seconds) }
+    }
+
+    fun onMaxPausesPerDayChange(max: Int) {
+        viewModelScope.launch { userSettingsStore.setMaxPausesPerDay(max) }
     }
 
     fun onHideShortFormTabsChange(hidden: Boolean) {
@@ -88,4 +121,7 @@ data class SettingsUiState(
     val allowVideosSentByDm: Boolean = true,
     val timerOverlayEnabled: Boolean = true,
     val hideShortFormTabs: Boolean = true,
+    val reelHistoryEnabled: Boolean = true,
+    val pauseCountdownSeconds: Int = 15,
+    val maxPausesPerDay: Int = 3,
 )

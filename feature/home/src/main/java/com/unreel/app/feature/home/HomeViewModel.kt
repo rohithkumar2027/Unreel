@@ -29,6 +29,7 @@ import com.unreel.app.core.model.SessionSegment
 import com.unreel.app.core.model.usage.DailyUsageTotal
 import com.unreel.app.core.model.usage.calculateWeekdayAverages
 import com.unreel.app.core.repository.BlockingConfigRepository
+import com.unreel.app.core.repository.ReelHistoryStore
 import com.unreel.app.core.repository.SessionSegmentStore
 import com.unreel.app.core.repository.UserSettingsStore
 import com.unreel.app.core.util.combine
@@ -50,6 +51,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
@@ -57,6 +59,9 @@ import kotlinx.coroutines.launch
 import timber.log.Timber
 
 private const val FIRST_LAUNCH_LOADING = -1L
+
+/** Days shown in the reel history card, including today. */
+private const val REEL_HISTORY_DAYS = 7
 
 /**
  * ViewModel that handles the business logic and screen state of the HomeScreen.
@@ -67,6 +72,7 @@ class HomeViewModel @Inject constructor(
     private val userSettingsStore: UserSettingsStore,
     private val blockingConfigRepository: BlockingConfigRepository,
     private val sessionSegmentStore: SessionSegmentStore,
+    private val reelHistoryStore: ReelHistoryStore,
 ) : ViewModel() {
 
     private val _selectedAveragePeriod = MutableStateFlow(UsageAveragePeriod.LAST_WEEK)
@@ -88,6 +94,35 @@ class HomeViewModel @Inject constructor(
             initialValue = lastSeenToday,
         )
     private val reviewPromptDismissed = MutableStateFlow(false)
+
+    /** Countdown and daily limit that make Pause harder to use on impulse. */
+    val pauseRules: StateFlow<PauseRules> = combine(
+        userSettingsStore.getPauseCountdownSeconds(),
+        userSettingsStore.getMaxPausesPerDay(),
+        currentDate.flatMapLatest { today -> userSettingsStore.getPausesUsedOn(today.toEpochDay()) },
+    ) { countdownSeconds, maxPerDay, usedToday ->
+        PauseRules(countdownSeconds = countdownSeconds, maxPerDay = maxPerDay, usedToday = usedToday)
+    }.stateIn(
+        scope = viewModelScope,
+        started = SharingStarted.WhileSubscribed(5_000),
+        initialValue = PauseRules(),
+    )
+
+    /** Reels watched over the last week, or null when the user turned reel history off in Settings. */
+    val reelHistory: StateFlow<ReelHistoryUiState?> = combine(userSettingsStore.getReelHistoryEnabled(), currentDate, ::Pair)
+        .flatMapLatest { (enabled, today) ->
+            if (!enabled) {
+                flowOf(null)
+            } else {
+                reelHistoryStore.observeCounts(today.minusDays(REEL_HISTORY_DAYS - 1L))
+                    .map { counts -> buildReelHistory(today, REEL_HISTORY_DAYS, counts) }
+            }
+        }
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5_000),
+            initialValue = null,
+        )
 
     private val requestReview = combine(
         userSettingsStore.getFirstLaunchAt(),
@@ -262,6 +297,7 @@ class HomeViewModel @Inject constructor(
         }
         viewModelScope.launch {
             userSettingsStore.setPauseUntil(targetTimestamp)
+            if (shouldPause) userSettingsStore.recordPauseUsed(LocalDate.now().toEpochDay())
         }
     }
 

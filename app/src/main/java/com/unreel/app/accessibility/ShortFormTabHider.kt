@@ -20,9 +20,12 @@ import android.accessibilityservice.AccessibilityService
 import android.annotation.SuppressLint
 import android.content.Context
 import android.content.res.Configuration
+import android.graphics.Bitmap
 import android.graphics.PixelFormat
 import android.graphics.Rect
 import android.os.Build
+import android.os.SystemClock
+import android.view.Display
 import android.view.Gravity
 import android.view.View
 import android.view.WindowManager
@@ -70,6 +73,16 @@ internal class ShortFormTabHider(
     private var screenView: View? = null
     private var windowOverlay: WindowAttachedContentOverlay? = null
     private var lastPackage: String? = null
+    private var lastFound: FoundTab? = null
+    private var lastApp: ResolvedBlockableApp? = null
+
+    /** Navigation bar colours read from the screen, per app and light/dark mode. */
+    private val sampledColors = mutableMapOf<String, Int>()
+    private var lastSampleAtMillis = 0L
+    private var sampleInFlight = false
+
+    /** A tab cover position plus the tab's rectangle on the screen (used to read the bar colour next to it). */
+    private data class FoundTab(val target: ContentCoverTarget, val screenRect: Rect, val displayId: Int)
 
     /**
      * Re-checks the screen of [foregroundApp] and places (or removes) the patch over its short-form tab.
@@ -86,22 +99,30 @@ internal class ShortFormTabHider(
         val appReentered = lastPackage != foregroundApp.packageId
         lastPackage = foregroundApp.packageId
 
-        val target = try {
+        val found = try {
             findTabTarget(foregroundApp, rule)
         } catch (e: RuntimeException) {
             // Nodes can go stale between the lookup and reading their bounds.
             Timber.v(e, "Could not read the short-form tab")
             null
         }
-        if (target == null) {
+        if (found == null) {
             hide()
             return
         }
-        show(target, colorFor(foregroundApp.app), refreshAttachment = appReentered)
+        lastFound = found
+        lastApp = foregroundApp
+        show(found.target, colorFor(foregroundApp), refreshAttachment = appReentered)
+        sampleBarColorIfDue(foregroundApp, found)
     }
 
     /** Removes the patch, e.g. when the app is closed, the screen turns off, or the setting is turned off. */
     fun hide() {
+        lastFound = null
+        removePatch()
+    }
+
+    private fun removePatch() {
         screenView?.let {
             try {
                 windowManager.removeViewImmediate(it)
@@ -122,7 +143,7 @@ internal class ShortFormTabHider(
         // A new colour (theme change) or a different overlay type needs a fresh view.
         val previous = shownTarget
         if (shownColor != color || (previous != null && (previous is ContentCoverTarget.Window) != (target is ContentCoverTarget.Window))) {
-            hide()
+            removePatch()
         }
         val current = shownTarget
         if (current == target && !refreshAttachment) return
@@ -136,7 +157,7 @@ internal class ShortFormTabHider(
                     windowOverlay = it
                 }
                 if (!overlay.show(target, current as? ContentCoverTarget.Window, refreshAttachment || current == null)) {
-                    hide()
+                    removePatch()
                     return
                 }
             }
@@ -189,7 +210,7 @@ internal class ShortFormTabHider(
     }
 
     /** Looks through the app's visible windows for its short-form tab button. */
-    private fun findTabTarget(app: ResolvedBlockableApp, rule: TabRule): ContentCoverTarget? {
+    private fun findTabTarget(app: ResolvedBlockableApp, rule: TabRule): FoundTab? {
         val windows = service.windows.filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION }
         for (window in windows) {
             val root = window.root ?: continue
@@ -198,11 +219,13 @@ internal class ShortFormTabHider(
             val tab = findTabNode(root, app, rule, windowBounds) ?: continue
             val bounds = tab.boundsFor(useWindowAttachedCover)
             if (!bounds.isVisible) continue
-            return if (useWindowAttachedCover) {
+            val target = if (useWindowAttachedCover) {
                 ContentCoverTarget.Window(window.id, window.displayId, bounds)
             } else {
                 ContentCoverTarget.Screen(bounds)
             }
+            val displayId = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) window.displayId else Display.DEFAULT_DISPLAY
+            return FoundTab(target, Rect().also(tab::getBoundsInScreen), displayId)
         }
         return null
     }
@@ -273,12 +296,99 @@ internal class ShortFormTabHider(
         return ContentBounds(rect.left, rect.top, rect.right, rect.bottom)
     }
 
-    /** Navigation bar colour of each app, following the system light/dark theme like the apps do by default. */
-    private fun colorFor(app: BlockableApp): Int {
-        val night = (service.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+    private fun isNightMode(): Boolean =
+        (service.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES
+
+    private fun colorKey(app: ResolvedBlockableApp): String = "${app.packageId}:${isNightMode()}"
+
+    /**
+     * The patch colour: the real bar colour read from the screen when available (Android 11+),
+     * otherwise a guess from the system light/dark theme, which the apps follow by default.
+     */
+    private fun colorFor(app: ResolvedBlockableApp): Int = sampledColors[colorKey(app)] ?: guessedColor(app.app)
+
+    private fun guessedColor(app: BlockableApp): Int {
+        val night = isNightMode()
         return when (app) {
             BlockableApp.SHORTS -> if (night) YOUTUBE_DARK else LIGHT
             else -> if (night) INSTAGRAM_DARK else LIGHT
+        }
+    }
+
+    /**
+     * Reads the navigation bar colour right next to the hidden tab from a screenshot, so the patch matches even
+     * when the app uses its own theme. The screenshot is only read in memory for those few pixels; it is never
+     * saved or sent anywhere. Re-checked now and then to follow theme changes.
+     */
+    private fun sampleBarColorIfDue(app: ResolvedBlockableApp, found: FoundTab) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R || sampleInFlight) return
+        val now = SystemClock.uptimeMillis()
+        val known = sampledColors.containsKey(colorKey(app))
+        if (now - lastSampleAtMillis < if (known) RESAMPLE_INTERVAL_MS else MIN_SAMPLE_INTERVAL_MS) return
+        lastSampleAtMillis = now
+        sampleInFlight = true
+        val key = colorKey(app)
+        val rect = Rect(found.screenRect)
+        try {
+            service.takeScreenshot(
+                found.displayId,
+                service.mainExecutor,
+                object : AccessibilityService.TakeScreenshotCallback {
+                    override fun onSuccess(screenshot: AccessibilityService.ScreenshotResult) {
+                        sampleInFlight = false
+                        val color = readBarColor(screenshot, rect) ?: return
+                        if (sampledColors[key] != color) {
+                            sampledColors[key] = color
+                            // Repaint the patch with the real colour if it is still showing this app's tab.
+                            val tab = lastFound
+                            val shownApp = lastApp
+                            if (enabled && tab != null && shownApp != null && colorKey(shownApp) == key) {
+                                show(tab.target, color, refreshAttachment = false)
+                            }
+                        }
+                    }
+
+                    override fun onFailure(errorCode: Int) {
+                        sampleInFlight = false
+                        Timber.v("Tab colour screenshot failed: %d", errorCode)
+                    }
+                },
+            )
+        } catch (e: RuntimeException) {
+            sampleInFlight = false
+            Timber.w(e, "Could not request tab colour screenshot")
+        }
+    }
+
+    /** Most common colour just outside the tab's left and right edges (the bar background between buttons). */
+    @androidx.annotation.RequiresApi(Build.VERSION_CODES.R)
+    private fun readBarColor(screenshot: AccessibilityService.ScreenshotResult, tab: Rect): Int? {
+        val buffer = screenshot.hardwareBuffer
+        try {
+            val hardware = Bitmap.wrapHardwareBuffer(buffer, screenshot.colorSpace) ?: return null
+            val bitmap = hardware.copy(Bitmap.Config.ARGB_8888, false)
+            hardware.recycle()
+            try {
+                val offset = SAMPLE_OFFSET_PX
+                val points = listOf(
+                    tab.left - offset to tab.centerY(),
+                    tab.right + offset to tab.centerY(),
+                    tab.left - offset to tab.top + offset,
+                    tab.right + offset to tab.top + offset,
+                    tab.left - offset to tab.bottom - offset,
+                    tab.right + offset to tab.bottom - offset,
+                ).filter { (x, y) -> x in 0 until bitmap.width && y in 0 until bitmap.height }
+                if (points.isEmpty()) return null
+                return points.map { (x, y) -> bitmap.getPixel(x, y) or OPAQUE }
+                    .groupingBy { it }
+                    .eachCount()
+                    .maxByOrNull { it.value }
+                    ?.key
+            } finally {
+                bitmap.recycle()
+            }
+        } finally {
+            buffer.close()
         }
     }
 
@@ -311,6 +421,14 @@ internal class ShortFormTabHider(
         /** Bottom part of the window where a navigation bar can be. */
         const val NAV_AREA_HEIGHT_FRACTION = 0.12f
         const val MAX_ANCESTOR_DEPTH = 4
+
+        /** How often a known bar colour is re-checked (to follow theme changes), and the minimum gap between tries. */
+        const val RESAMPLE_INTERVAL_MS = 15_000L
+        const val MIN_SAMPLE_INTERVAL_MS = 1_000L
+
+        /** How far outside the tab's edge the bar colour is read. */
+        const val SAMPLE_OFFSET_PX = 4
+        const val OPAQUE = 0xFF000000.toInt()
 
         const val LIGHT = 0xFFFFFFFF.toInt()
         const val INSTAGRAM_DARK = 0xFF000000.toInt()

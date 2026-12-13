@@ -61,6 +61,11 @@ data class UserSettingsEntity(
     @ColumnInfo(name = "has_seen_background_setup", defaultValue = "0") val hasSeenBackgroundSetup: Boolean = false,
     @ColumnInfo(name = "blocked_hours", defaultValue = "0") val blockedHours: Long = 0L,
     @ColumnInfo(name = "hide_short_form_tabs", defaultValue = "1") val hideShortFormTabs: Boolean = true,
+    @ColumnInfo(name = "reel_history_enabled", defaultValue = "1") val reelHistoryEnabled: Boolean = true,
+    @ColumnInfo(name = "pause_countdown_seconds", defaultValue = "15") val pauseCountdownSeconds: Int = 15,
+    @ColumnInfo(name = "max_pauses_per_day", defaultValue = "3") val maxPausesPerDay: Int = 3,
+    @ColumnInfo(name = "pauses_used_day", defaultValue = "0") val pausesUsedDay: Long = 0L,
+    @ColumnInfo(name = "pauses_used_count", defaultValue = "0") val pausesUsedCount: Int = 0,
 )
 
 fun UserSettingsEntity.toBlockingConfig(): BlockingConfig = BlockingConfig(

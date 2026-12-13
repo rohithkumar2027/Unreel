@@ -267,4 +267,29 @@
     <string name="usage_analytics_day_sat">Sat</string>
     <string name="usage_analytics_day_sun">Sun</string>
 
+    <string name="pause_countdown_title">Take a breath</string>
+    <string name="pause_countdown_message">Do you really want to pause blocking? Wait a moment and decide if the reels are worth it.</string>
+    <string name="pause_wait_seconds">Wait %1$d s</string>
+    <string name="pause_never_mind">Never mind</string>
+    <plurals name="pause_for_minutes">
+        <item quantity="one">Pause for %1$d minute</item>
+        <item quantity="other">Pause for %1$d minutes</item>
+    </plurals>
+    <plurals name="pause_left_after">
+        <item quantity="one">%1$d pause left today, including this one</item>
+        <item quantity="other">%1$d pauses left today, including this one</item>
+    </plurals>
+    <string name="pause_limit_title">No pauses left today</string>
+    <plurals name="pause_limit_message">
+        <item quantity="one">You have used your %1$d pause for today. Blocking stays on until tomorrow.</item>
+        <item quantity="other">You have used all %1$d pauses for today. Blocking stays on until tomorrow.</item>
+    </plurals>
+    <string name="pause_limit_ok">OK</string>
+    <string name="reel_history_title">Reels watched</string>
+    <string name="reel_history_today">today</string>
+    <string name="reel_history_none_today">No reels watched today. Nice!</string>
+    <plurals name="reel_history_week_total">
+        <item quantity="one">%1$d reel in the last 7 days</item>
+        <item quantity="other">%1$d reels in the last 7 days</item>
+    </plurals>
 </resources>

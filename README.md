@@ -17,6 +17,8 @@ Since the app requires accessibility permissions, which can have sketchy uses, U
 - **Hide Reels & Shorts tabs** *(new)*
   Removes the Reels button from Instagram's bottom bar and the Shorts button from YouTube's, so the short-form feed
   looks like it doesn't exist in the app. Turn it off in **Settings → Hide Reels & Shorts tabs** to show them again.
+  On Android 11+ the cover uses the bar's real colour, read from the screen next to the button (only those pixels,
+  in memory; nothing is saved), so it blends in whatever theme the app uses.
 
 - **Reel counter at the top** *(new)*
   While you watch Reels or Shorts, a small pill sits at the top-centre of the video showing how many reels you've
@@ -35,8 +37,13 @@ Since the app requires accessibility permissions, which can have sketchy uses, U
 - **Daily Limit**  
   Set a daily limit for how long you can spend on supported platforms. Once the limit is reached, access is blocked for the rest of the day.
 
-- **Pause**   
-  Pause the blocking feature for 5 minutes, allowing temporary access to the platforms.
+- **Harder Pause** *(new)*
+  Pause blocking for a few minutes, but not on impulse: you first wait on a "Take a breath" screen (15 s by default)
+  and you get a limited number of pauses per day (3 by default). Both are adjustable in **Settings → Harder Pause**.
+
+- **Reel history** *(new)*
+  A home-screen card shows how many reels you watched today (per app) and over the last 7 days. It can be turned off
+  or cleared in **Settings → Reel history**; the data stays on your phone.
 
 - **Interval Timer**  
   Set intervals for usage and breaks, allowing controlled social media access throughout the day.
@@ -89,3 +96,4 @@ licensed under the [GNU GPL v3](LICENSE). Changes from the original:
 - Added the option to hide the Reels / Shorts navigation tabs.
 - Replaced the draggable timer with a reel counter pinned to the top of the video.
 - During locked time, a reel sent in an Instagram DM can be watched on its own, without scrolling to other reels.
+- Harder Pause (countdown and daily limit), reel history, and the real bar colour for the hidden tabs.

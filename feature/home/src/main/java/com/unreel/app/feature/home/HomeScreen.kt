@@ -121,6 +121,7 @@ import com.unreel.app.designsystem.tooling.DevicePreviews
 import com.unreel.app.designsystem.util.radialGradientScrim
 import com.unreel.app.designsystem.util.rememberHapticHelper
 import com.unreel.app.feature.home.components.InlineUsageAnalyticsPanel
+import com.unreel.app.feature.home.components.ReelHistoryCard
 import com.unreel.app.feature.home.components.ProgressCard
 import com.unreel.app.feature.home.components.TodayBlockingControls
 import com.unreel.app.feature.home.components.WeekdayAverageSection
@@ -135,6 +136,8 @@ import com.unreel.app.feature.home.dialogs.BackgroundSetupBottomSheet
 import com.unreel.app.feature.home.dialogs.BlockedHoursDialog
 import com.unreel.app.feature.home.dialogs.HelpDialog
 import com.unreel.app.feature.home.dialogs.IntervalTimerDialog
+import com.unreel.app.feature.home.dialogs.PauseCountdownDialog
+import com.unreel.app.feature.home.dialogs.PauseLimitReachedDialog
 import com.unreel.app.feature.home.dialogs.ServiceNotRunningBottomSheet
 import com.unreel.app.feature.home.dialogs.TimeLimitDialog
 import java.time.LocalDate
@@ -200,6 +203,10 @@ fun HomeScreen(
 ) {
     val context = LocalContext.current
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+    val pauseRules by viewModel.pauseRules.collectAsStateWithLifecycle()
+    val reelHistory by viewModel.reelHistory.collectAsStateWithLifecycle()
+    var showPauseCountdown by remember { mutableStateOf(false) }
+    var showPauseLimitReached by remember { mutableStateOf(false) }
 
     var showTimeLimitDialog by remember { mutableStateOf(false) }
     var showHelpDialog by remember { mutableStateOf(false) }
@@ -422,12 +429,27 @@ fun HomeScreen(
 
                 val shouldBypass = BuildConfig.DEBUG && debugBypassAccessibilityCheck
                 if (shouldBypass || context.isAccessibilityServiceEnabled(accessibilityServiceClass)) {
-                    if (shouldPause) {
-                        Timber.i("Pause clicked -> pausing blocking for 5 minutes")
-                    } else {
-                        Timber.i("Pause clicked -> resuming blocking immediately")
+                    when {
+                        !shouldPause -> {
+                            Timber.i("Pause clicked -> resuming blocking immediately")
+                            viewModel.onPauseToggle(false)
+                        }
+
+                        pauseRules.limitReached -> {
+                            Timber.i("Pause clicked -> no pauses left today")
+                            showPauseLimitReached = true
+                        }
+
+                        pauseRules.countdownSeconds > 0 -> {
+                            Timber.i("Pause clicked -> showing %d s countdown", pauseRules.countdownSeconds)
+                            showPauseCountdown = true
+                        }
+
+                        else -> {
+                            Timber.i("Pause clicked -> pausing blocking")
+                            viewModel.onPauseToggle(true)
+                        }
                     }
-                    viewModel.onPauseToggle(shouldPause)
                 } else {
                     Timber.w("Accessibility service not enabled. Showing explainer (pause).")
                     showAccessibilityExplainerPrompt()
@@ -439,6 +461,7 @@ fun HomeScreen(
             onDebugUsageReset = {
                 viewModel.onDebugResetUsage(uiState.usageAnalytics.selectedDate)
             },
+            reelHistory = reelHistory,
             onUsageAnalyticsDateSelected = viewModel::onUsageAnalyticsDateSelected,
             onUsageAnalyticsTodaySelected = viewModel::onUsageAnalyticsTodaySelected,
             onAveragePeriodSelected = viewModel::onAveragePeriodSelected,
@@ -479,6 +502,27 @@ fun HomeScreen(
                 showIntervalTimerDialog = false
             },
         )
+    }
+
+    if (showPauseCountdown) {
+        PauseCountdownDialog(
+            seconds = pauseRules.countdownSeconds,
+            pauseMinutes = (uiState.pauseDurationMillis / 60_000L).toInt().coerceAtLeast(1),
+            pausesLeft = pauseRules.pausesLeft,
+            onConfirm = {
+                showPauseCountdown = false
+                // The limit may have been reached in the meantime (e.g. another pause from a second screen).
+                if (pauseRules.limitReached) showPauseLimitReached = true else viewModel.onPauseToggle(true)
+            },
+            onDismiss = {
+                Timber.d("Pause countdown cancelled")
+                showPauseCountdown = false
+            },
+        )
+    }
+
+    if (showPauseLimitReached) {
+        PauseLimitReachedDialog(maxPerDay = pauseRules.maxPerDay, onDismiss = { showPauseLimitReached = false })
     }
 
     if (showBlockedHoursDialog) {
@@ -619,6 +663,7 @@ private fun HomeContent(
     onUsageAnalyticsDateSelected: (LocalDate) -> Unit = {},
     onUsageAnalyticsTodaySelected: () -> Unit = {},
     onAveragePeriodSelected: (UsageAveragePeriod) -> Unit = {},
+    reelHistory: ReelHistoryUiState? = null,
     forceLegacyOverlay: Boolean = false,
     onForceLegacyOverlayChanged: (Boolean) -> Unit = {},
 ) {
@@ -756,6 +801,10 @@ private fun HomeContent(
                         selectedPeriod = uiState.averagePeriod,
                         onPeriodSelected = { onAveragePeriodSelected(it) },
                     )
+                    if (reelHistory != null) {
+                        Spacer(modifier = Modifier.height(24.dp))
+                        ReelHistoryCard(history = reelHistory)
+                    }
                 }
             }
 

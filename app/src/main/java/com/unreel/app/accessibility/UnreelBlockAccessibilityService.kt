@@ -35,12 +35,14 @@ import com.unreel.app.core.model.BlockingResult
 import com.unreel.app.core.model.ContentBlockAction
 import com.unreel.app.core.model.ResolvedBlockableApp
 import com.unreel.app.core.repository.BlockingConfigRepository
+import com.unreel.app.core.repository.ReelHistoryStore
 import com.unreel.app.core.repository.SessionTracker
 import com.unreel.app.core.repository.UserSettingsStore
 import com.unreel.app.debug.DebugOverlayConfig
 import com.unreel.app.ui.overlay.BlockedContentOverlayManager
 import com.unreel.app.ui.overlay.TimerOverlayManager
 import dagger.hilt.android.AndroidEntryPoint
+import java.time.LocalDate
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
@@ -128,6 +130,13 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
     /** Store for user settings, pause durations, and app preferences. */
     @Inject
     lateinit var userSettingsStore: UserSettingsStore
+
+    /** Daily reel counts shown in the home screen's reel history. */
+    @Inject
+    lateinit var reelHistoryStore: ReelHistoryStore
+
+    /** Whether watched reels are saved to the reel history (Settings toggle). */
+    private var currentReelHistoryEnabled: Boolean = true
 
     /** Manages the floating timer overlay that shows remaining or elapsed time. */
     @Inject
@@ -296,6 +305,10 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
 
         serviceScope.launch {
             userSettingsStore.getTimerOverlayEnabled().collect { currentTimerOverlayEnabled = it }
+        }
+
+        serviceScope.launch {
+            userSettingsStore.getReelHistoryEnabled().collect { currentReelHistoryEnabled = it }
         }
 
         // Show or hide the Reels / Shorts tabs as soon as the user flips the setting.
@@ -530,7 +543,7 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
         startPeriodicCheck()
 
         // Opening a reel / short counts as watching one.
-        countWatchedReel(session.app.packageId)
+        countWatchedReel(session.app)
 
         serviceScope.launch {
             // Load timer settings alongside usage so displaying the timer does not add another wait.
@@ -678,7 +691,7 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
             performGlobalAction(GLOBAL_ACTION_BACK)
             return
         }
-        countWatchedReel(session.app.packageId)
+        countWatchedReel(session.app)
     }
 
     /**
@@ -691,13 +704,24 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
         if (lock) dmReelLock.engage(session.app) else dmReelLock.release()
     }
 
-    private fun countWatchedReel(packageId: String) {
+    private fun countWatchedReel(app: ResolvedBlockableApp) {
         // Always show this app's own session count, even if this event is part of an earlier swipe.
-        timerOverlayManager.setReelCount(reelSessions.count(packageId))
+        timerOverlayManager.setReelCount(reelSessions.count(app.packageId))
         val now = System.currentTimeMillis()
         if (now - lastReelCountedAtMillis < REEL_SWIPE_DEBOUNCE_MS) return
         lastReelCountedAtMillis = now
-        timerOverlayManager.setReelCount(reelSessions.increment(packageId))
+        timerOverlayManager.setReelCount(reelSessions.increment(app.packageId))
+        if (currentReelHistoryEnabled) {
+            serviceScope.launch {
+                try {
+                    reelHistoryStore.recordReel(app.app, LocalDate.now())
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Timber.w(e, "Could not save reel to history")
+                }
+            }
+        }
     }
 
     /** Starts periodic checks to monitor usage limits while content is visible. */

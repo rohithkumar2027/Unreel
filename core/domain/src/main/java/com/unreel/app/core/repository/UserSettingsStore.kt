@@ -56,6 +56,22 @@ interface UserSettingsStore {
     fun getHideShortFormTabs(): Flow<Boolean>
     suspend fun setHideShortFormTabs(hidden: Boolean)
 
+    /** Whether watched reels are saved to the daily reel history (shown on the home screen). */
+    fun getReelHistoryEnabled(): Flow<Boolean>
+    suspend fun setReelHistoryEnabled(enabled: Boolean)
+
+    /** Seconds the user must wait before a Pause starts; 0 pauses immediately. */
+    fun getPauseCountdownSeconds(): Flow<Int>
+    suspend fun setPauseCountdownSeconds(seconds: Int)
+
+    /** Pauses allowed per day; 0 means unlimited. */
+    fun getMaxPausesPerDay(): Flow<Int>
+    suspend fun setMaxPausesPerDay(max: Int)
+
+    /** Pauses already used on the day [epochDay] (see [java.time.LocalDate.toEpochDay]). */
+    fun getPausesUsedOn(epochDay: Long): Flow<Int>
+    suspend fun recordPauseUsed(epochDay: Long)
+
     fun getFirstLaunchAt(): Flow<Long>
     fun getFirstLaunchDate(): Flow<LocalDate?>
 

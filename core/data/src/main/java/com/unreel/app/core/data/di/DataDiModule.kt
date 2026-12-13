@@ -37,13 +37,16 @@ import androidx.sqlite.db.SupportSQLiteDatabase
 import com.unreel.app.core.blocking.time.SystemTimeProvider
 import com.unreel.app.core.blocking.time.TimeProvider
 import com.unreel.app.core.data.database.UnreelDatabase
+import com.unreel.app.core.data.database.dao.ReelHistoryDao
 import com.unreel.app.core.data.database.dao.SessionSegmentDao
 import com.unreel.app.core.data.database.dao.UserSettingsDao
 import com.unreel.app.core.data.repository.BlockingConfigRepositoryImpl
+import com.unreel.app.core.data.repository.ReelHistoryStoreImpl
 import com.unreel.app.core.data.repository.SessionSegmentStoreImpl
 import com.unreel.app.core.data.repository.SessionTrackerImpl
 import com.unreel.app.core.data.repository.UserSettingsStoreImpl
 import com.unreel.app.core.repository.BlockingConfigRepository
+import com.unreel.app.core.repository.ReelHistoryStore
 import com.unreel.app.core.repository.SessionSegmentStore
 import com.unreel.app.core.repository.SessionTracker
 import com.unreel.app.core.repository.UserSettingsStore
@@ -74,6 +77,7 @@ object DataDiModule {
                 UnreelDatabase.MIGRATION_11_12,
                 UnreelDatabase.MIGRATION_12_13,
                 UnreelDatabase.MIGRATION_13_14,
+                UnreelDatabase.MIGRATION_14_15,
             ).fallbackToDestructiveMigration(true) // Not recommended but for now it shouldn't matter
             .fallbackToDestructiveMigrationOnDowngrade(true).addCallback(
                 object : RoomDatabase.Callback() {
@@ -128,6 +132,14 @@ object DataDiModule {
         sessionSegmentStore = sessionSegmentStore,
         timeProvider = timeProvider,
     )
+
+    @Provides
+    @Singleton
+    fun provideReelHistoryDao(database: UnreelDatabase): ReelHistoryDao = database.reelHistoryDao()
+
+    @Provides
+    @Singleton
+    fun provideReelHistoryStore(reelHistoryDao: ReelHistoryDao): ReelHistoryStore = ReelHistoryStoreImpl(reelHistoryDao)
 
     @Provides
     @Singleton

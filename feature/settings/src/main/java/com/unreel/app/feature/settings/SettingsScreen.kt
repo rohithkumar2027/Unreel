@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
@@ -44,11 +45,13 @@ import androidx.compose.material3.SliderState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -83,6 +86,10 @@ fun SettingsScreen(modifier: Modifier = Modifier, onNavigateBack: () -> Unit, vi
         onTimerOverlayEnabledChange = viewModel::onTimerOverlayEnabledChange,
         onIncludeStoriesChange = viewModel::onIncludeStoriesChange,
         onHideShortFormTabsChange = viewModel::onHideShortFormTabsChange,
+        onReelHistoryEnabledChange = viewModel::onReelHistoryEnabledChange,
+        onClearReelHistory = viewModel::onClearReelHistory,
+        onPauseCountdownChange = viewModel::onPauseCountdownChange,
+        onMaxPausesPerDayChange = viewModel::onMaxPausesPerDayChange,
         onNavigateBack = onNavigateBack,
     )
 }
@@ -97,6 +104,10 @@ private fun SettingsScreenContent(
     onIncludeStoriesChange: (Boolean) -> Unit,
     onHideShortFormTabsChange: (Boolean) -> Unit,
     onNavigateBack: () -> Unit,
+    onReelHistoryEnabledChange: (Boolean) -> Unit = {},
+    onClearReelHistory: () -> Unit = {},
+    onPauseCountdownChange: (Int) -> Unit = {},
+    onMaxPausesPerDayChange: (Int) -> Unit = {},
 ) {
     val sharedTransitionScope = LocalSharedTransitionScope.current
 
@@ -205,6 +216,93 @@ private fun SettingsScreenContent(
                     onCheckedChange = onTimerOverlayEnabledChange,
                 )
             }
+
+            Spacer(modifier = Modifier.height(24.dp))
+            SettingsSectionLabel(stringResource(R.string.settings_section_harder_pause))
+            Spacer(modifier = Modifier.height(10.dp))
+
+            SettingsGroup {
+                SettingsStepItem(
+                    title = stringResource(R.string.settings_pause_countdown_title),
+                    description = stringResource(R.string.settings_pause_countdown_description),
+                    options = PAUSE_COUNTDOWN_OPTIONS,
+                    selected = uiState.pauseCountdownSeconds,
+                    label = { seconds ->
+                        if (seconds == 0) {
+                            stringResource(R.string.settings_off)
+                        } else {
+                            pluralStringResource(R.plurals.settings_seconds_value, seconds, seconds)
+                        }
+                    },
+                    onSelectedChange = onPauseCountdownChange,
+                )
+
+                SettingsDivider()
+
+                SettingsStepItem(
+                    title = stringResource(R.string.settings_max_pauses_title),
+                    description = stringResource(R.string.settings_max_pauses_description),
+                    options = MAX_PAUSES_OPTIONS,
+                    selected = uiState.maxPausesPerDay,
+                    label = { max ->
+                        if (max == 0) {
+                            stringResource(R.string.settings_unlimited)
+                        } else {
+                            pluralStringResource(R.plurals.settings_pauses_per_day_value, max, max)
+                        }
+                    },
+                    onSelectedChange = onMaxPausesPerDayChange,
+                )
+            }
+
+            Spacer(modifier = Modifier.height(24.dp))
+            SettingsSectionLabel(stringResource(R.string.settings_section_reel_history))
+            Spacer(modifier = Modifier.height(10.dp))
+
+            var showClearHistoryDialog by remember { mutableStateOf(false) }
+            SettingsGroup {
+                SettingsSwitchItem(
+                    title = stringResource(R.string.settings_reel_history_title),
+                    description = stringResource(R.string.settings_reel_history_description),
+                    checked = uiState.reelHistoryEnabled,
+                    onCheckedChange = onReelHistoryEnabledChange,
+                )
+
+                SettingsDivider()
+
+                TextButton(
+                    onClick = { showClearHistoryDialog = true },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 4.dp),
+                ) {
+                    Text(
+                        text = stringResource(R.string.settings_reel_history_clear),
+                        color = MaterialTheme.colorScheme.error,
+                    )
+                }
+            }
+
+            if (showClearHistoryDialog) {
+                AlertDialog(
+                    onDismissRequest = { showClearHistoryDialog = false },
+                    title = { Text(stringResource(R.string.settings_reel_history_clear_title)) },
+                    text = { Text(stringResource(R.string.settings_reel_history_clear_message)) },
+                    confirmButton = {
+                        TextButton(
+                            onClick = {
+                                showClearHistoryDialog = false
+                                onClearReelHistory()
+                            },
+                        ) { Text(stringResource(R.string.settings_reel_history_clear_confirm)) }
+                    },
+                    dismissButton = {
+                        TextButton(onClick = { showClearHistoryDialog = false }) {
+                            Text(stringResource(R.string.settings_cancel))
+                        }
+                    },
+                )
+            }
         }
     }
 }
@@ -301,6 +399,84 @@ private fun PauseDurationItem(pauseDurationMinutes: Int, onPauseDurationChange: 
                 thumbColor = MaterialTheme.colorScheme.primary,
                 activeTrackColor = MaterialTheme.colorScheme.primary,
                 inactiveTrackColor = sliderTrackColor,
+                activeTickColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.56f),
+                inactiveTickColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.50f),
+            ),
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 2.dp),
+        )
+    }
+}
+
+/** Wait options before a pause starts, in seconds (0 = off). */
+private val PAUSE_COUNTDOWN_OPTIONS = listOf(0, 5, 10, 15, 30, 60)
+
+/** Pauses allowed per day (0 = unlimited). */
+private val MAX_PAUSES_OPTIONS = listOf(1, 2, 3, 5, 10, 0)
+
+/** A setting picked from a short list of [options] with a stepped slider, like the pause duration. */
+@Composable
+private fun SettingsStepItem(
+    title: String,
+    description: String,
+    options: List<Int>,
+    selected: Int,
+    label: @Composable (Int) -> String,
+    onSelectedChange: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val hapticHelper = rememberHapticHelper()
+    val selectedIndex = options.indexOf(selected).takeIf { it >= 0 } ?: 0
+    var index by remember(selectedIndex) { mutableIntStateOf(selectedIndex) }
+    val sliderState = remember(selectedIndex, options.size) {
+        SliderState(value = selectedIndex.toFloat(), steps = (options.size - 2).coerceAtLeast(0), trackRange = 0f..(options.size - 1).toFloat())
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 20.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            SettingsValuePill(text = label(options[index]))
+        }
+        Text(
+            text = description,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+        Slider(
+            state = sliderState,
+            onValueChange = {
+                sliderState.value = it
+                val newIndex = it.roundToInt().coerceIn(0, options.lastIndex)
+                if (newIndex != index) hapticHelper.playTick()
+                index = newIndex
+            },
+            onValueChangeFinished = {
+                if (index != selectedIndex) {
+                    hapticHelper.playConfirm()
+                    onSelectedChange(options[index])
+                }
+            },
+            colors = SliderDefaults.colors(
+                thumbColor = MaterialTheme.colorScheme.primary,
+                activeTrackColor = MaterialTheme.colorScheme.primary,
+                inactiveTrackColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.28f),
                 activeTickColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.56f),
                 inactiveTickColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.50f),
             ),

@@ -145,6 +145,35 @@ abstract class UserSettingsDao : BaseDao<UserSettingsEntity> {
     @Query("UPDATE user_settings SET include_stories = :enabled WHERE id = 1")
     abstract suspend fun setIncludeStories(enabled: Boolean)
 
+    @Query("SELECT reel_history_enabled FROM user_settings WHERE id = 1")
+    abstract fun getReelHistoryEnabled(): Flow<Boolean>
+
+    @Query("UPDATE user_settings SET reel_history_enabled = :enabled WHERE id = 1")
+    abstract suspend fun setReelHistoryEnabled(enabled: Boolean)
+
+    @Query("SELECT pause_countdown_seconds FROM user_settings WHERE id = 1")
+    abstract fun getPauseCountdownSeconds(): Flow<Int>
+
+    @Query("UPDATE user_settings SET pause_countdown_seconds = :seconds WHERE id = 1")
+    abstract suspend fun setPauseCountdownSeconds(seconds: Int)
+
+    @Query("SELECT max_pauses_per_day FROM user_settings WHERE id = 1")
+    abstract fun getMaxPausesPerDay(): Flow<Int>
+
+    @Query("UPDATE user_settings SET max_pauses_per_day = :max WHERE id = 1")
+    abstract suspend fun setMaxPausesPerDay(max: Int)
+
+    /** Pauses used on [epochDay]; zero when the last recorded pause was on another day. */
+    @Query("SELECT CASE WHEN pauses_used_day = :epochDay THEN pauses_used_count ELSE 0 END FROM user_settings WHERE id = 1")
+    abstract fun getPausesUsedOn(epochDay: Long): Flow<Int>
+
+    /** Counts one pause on [epochDay], restarting the count on a new day. */
+    @Query(
+        "UPDATE user_settings SET pauses_used_count = CASE WHEN pauses_used_day = :epochDay " +
+            "THEN pauses_used_count + 1 ELSE 1 END, pauses_used_day = :epochDay WHERE id = 1",
+    )
+    abstract suspend fun recordPauseUsed(epochDay: Long)
+
     @Query("SELECT hide_short_form_tabs FROM user_settings WHERE id = 1")
     abstract fun getHideShortFormTabs(): Flow<Boolean>
 

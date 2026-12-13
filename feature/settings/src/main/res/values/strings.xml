@@ -51,4 +51,27 @@
     <string name="settings_include_stories_title">Include Stories</string>
     <string name="settings_include_stories_description">Count time spent viewing Stories and apply your current blocking mode and limits.</string>
     <string name="settings_include_stories_note">Currently supported on Instagram, Snapchat, Facebook, and Facebook Lite.</string>
+    <string name="settings_section_harder_pause">Harder Pause</string>
+    <string name="settings_pause_countdown_title">Wait before pausing</string>
+    <string name="settings_pause_countdown_description">After tapping Pause, you wait this long on a "Take a breath" screen before the pause can start. Leaving the app cancels it.</string>
+    <string name="settings_max_pauses_title">Pauses per day</string>
+    <string name="settings_max_pauses_description">How many times a day you can pause blocking. Resets at midnight.</string>
+    <string name="settings_off">Off</string>
+    <string name="settings_unlimited">Unlimited</string>
+    <plurals name="settings_seconds_value">
+        <item quantity="one">%1$d second</item>
+        <item quantity="other">%1$d seconds</item>
+    </plurals>
+    <plurals name="settings_pauses_per_day_value">
+        <item quantity="one">%1$d per day</item>
+        <item quantity="other">%1$d per day</item>
+    </plurals>
+    <string name="settings_section_reel_history">Reel history</string>
+    <string name="settings_reel_history_title">Save reel history</string>
+    <string name="settings_reel_history_description">Keep a daily count of the reels and shorts you watch, shown on the home screen. Stored only on this phone.</string>
+    <string name="settings_reel_history_clear">Clear reel history</string>
+    <string name="settings_reel_history_clear_title">Clear reel history?</string>
+    <string name="settings_reel_history_clear_message">All saved reel counts will be deleted. This can\'t be undone.</string>
+    <string name="settings_reel_history_clear_confirm">Clear</string>
+    <string name="settings_cancel">Cancel</string>
 </resources>
