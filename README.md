@@ -20,7 +20,9 @@ Since the app requires accessibility permissions, which can have sketchy uses, U
 
 - **Reel counter at the top** *(new)*
   While you watch Reels or Shorts, a small pill sits at the top-centre of the video showing how many reels you've
-  watched today and how much of your daily or interval allowance you've used. Taps and swipes pass through it.
+  watched in this app session and how much of your daily or interval allowance you've used. Taps and swipes pass
+  through it. The count starts when you open the app and keeps going while it sits in the background; it only resets
+  when you close the app from the Recents screen. Each app (Instagram, YouTube, TikTok, …) has its own count.
 
 - **Block All**  
   Instantly block access to all supported platforms, including Instagram Reels, TikTok, YouTube Shorts, and Facebook Reels.

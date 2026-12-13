@@ -24,6 +24,7 @@ import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.view.accessibility.AccessibilityEvent
+import android.view.accessibility.AccessibilityWindowInfo
 import com.unreel.app.BuildConfig
 import com.unreel.app.core.accessibility.AccessibilityServiceConnection
 import com.unreel.app.core.blocking.BlockingManager
@@ -40,7 +41,6 @@ import com.unreel.app.debug.DebugOverlayConfig
 import com.unreel.app.ui.overlay.BlockedContentOverlayManager
 import com.unreel.app.ui.overlay.TimerOverlayManager
 import dagger.hilt.android.AndroidEntryPoint
-import java.time.LocalDate
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
@@ -402,6 +402,12 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
         val userActiveApp = scan.foregroundApp
         updateForegroundAppState(userActiveApp)
         shortFormTabHider.update(userActiveApp)
+        if (userActiveApp != null &&
+            (event.eventType != AccessibilityEvent.TYPE_WINDOW_CONTENT_CHANGED || !reelSessions.isInForeground(userActiveApp.packageId))
+        ) {
+            // Window changes tell us whether the app was reopened after being closed from Recents.
+            reelSessions.onAppVisible(userActiveApp.packageId, visibleWindowIds(userActiveApp.packageId))
+        }
         if (userActiveApp == null && contentSession == null) return
         if (!scan.rootAvailable) {
             validateTrackedAppState("Root node missing")
@@ -432,6 +438,7 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
         if (previousApp != null) {
             Timber.v("*** User appears to have left a brain rot app: %s (%s)", previousApp.app.name, previousApp.packageId)
             sessionTracker.onAppClose()
+            reelSessions.onAppHidden(previousApp.packageId)
             // When exiting to an unmonitored screen (e.g. launcher or home), reset the saved activity
             if (nextApp == null && currentActivity?.packageName == previousApp.packageId) {
                 currentActivity = null
@@ -504,7 +511,7 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
         startPeriodicCheck()
 
         // Opening a reel / short counts as watching one.
-        countWatchedReel()
+        countWatchedReel(session.app.packageId)
 
         serviceScope.launch {
             // Load timer settings alongside usage so displaying the timer does not add another wait.
@@ -614,10 +621,21 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
         }
     }
 
-    /** Reels / Shorts watched today, shown in the counter pill at the top of the player. */
-    private var reelsWatchedToday = 0
-    private var reelsWatchedDay: LocalDate = LocalDate.now()
+    /**
+     * Reels / Shorts watched per app session, shown in the counter pill at the top of the player.
+     * A session lasts from opening the app until it is closed from Recents.
+     */
+    private val reelSessions = AppReelSessions()
     private var lastReelCountedAtMillis = 0L
+
+    /** IDs of the on-screen application windows that belong to [packageId]. */
+    private fun visibleWindowIds(packageId: String): Set<Int> = try {
+        windows.filter { it.type == AccessibilityWindowInfo.TYPE_APPLICATION && it.root?.packageName?.toString() == packageId }
+            .mapTo(mutableSetOf()) { it.id }
+    } catch (e: RuntimeException) {
+        Timber.v(e, "Could not read app windows")
+        emptySet()
+    }
 
     /**
      * Swiping to the next reel scrolls the full-screen player. Each swipe produces a short burst of
@@ -630,20 +648,16 @@ class UnreelBlockAccessibilityService : AccessibilityService() {
         val sourceBounds = android.graphics.Rect().also(source::getBoundsInScreen)
         val screenHeight = resources.displayMetrics.heightPixels
         if (screenHeight <= 0 || sourceBounds.height() < screenHeight * MIN_REEL_PLAYER_HEIGHT_FRACTION) return
-        countWatchedReel()
+        countWatchedReel(session.app.packageId)
     }
 
-    private fun countWatchedReel() {
+    private fun countWatchedReel(packageId: String) {
+        // Always show this app's own session count, even if this event is part of an earlier swipe.
+        timerOverlayManager.setReelCount(reelSessions.count(packageId))
         val now = System.currentTimeMillis()
         if (now - lastReelCountedAtMillis < REEL_SWIPE_DEBOUNCE_MS) return
         lastReelCountedAtMillis = now
-        val today = LocalDate.now()
-        if (today != reelsWatchedDay) {
-            reelsWatchedDay = today
-            reelsWatchedToday = 0
-        }
-        reelsWatchedToday++
-        timerOverlayManager.setReelCount(reelsWatchedToday)
+        timerOverlayManager.setReelCount(reelSessions.increment(packageId))
     }
 
     /** Starts periodic checks to monitor usage limits while content is visible. */

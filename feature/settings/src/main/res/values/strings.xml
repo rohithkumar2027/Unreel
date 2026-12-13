@@ -36,7 +36,7 @@
     <string name="settings_pause_duration_title">Pause Duration</string>
 
     <string name="settings_section_blocking">Blocking</string>
-    <string name="settings_show_onscreen_timer_description">Show a counter at the top of the screen while watching Reels or Shorts, with how many you have watched today and the time used.</string>
+    <string name="settings_show_onscreen_timer_description">Show a counter at the top of the screen while watching Reels or Shorts, with how many you have watched since you opened the app (kept until you close it from Recents) and the time used.</string>
     <string name="settings_show_onscreen_timer_title">Show reel counter</string>
     <plurals name="settings_pause_duration_value">
         <item quantity="one">%1$d minute</item>
