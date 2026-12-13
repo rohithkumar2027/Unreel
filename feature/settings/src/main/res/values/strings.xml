@@ -36,8 +36,8 @@
     <string name="settings_pause_duration_title">Pause Duration</string>
 
     <string name="settings_section_blocking">Blocking</string>
-    <string name="settings_show_onscreen_timer_description">Keep a floating timer visible while watching short-form content.</string>
-    <string name="settings_show_onscreen_timer_title">Show on-screen timer</string>
+    <string name="settings_show_onscreen_timer_description">Show a counter at the top of the screen while watching Reels or Shorts, with how many you have watched today and the time used.</string>
+    <string name="settings_show_onscreen_timer_title">Show reel counter</string>
     <plurals name="settings_pause_duration_value">
         <item quantity="one">%1$d minute</item>
         <item quantity="other">%1$d minutes</item>
@@ -45,6 +45,9 @@
 
     <!-- Stories: the Instagram, Snapchat and Facebook feature. Use the name those apps use in this language. -->
 
+    <string name="settings_hide_tabs_title">Hide Reels &amp; Shorts tabs</string>
+    <string name="settings_hide_tabs_description">Removes the Reels and Shorts buttons from the bottom bar so they don\'t tempt you. Turn this off to show them again.</string>
+    <string name="settings_hide_tabs_note">Currently supported on Instagram and YouTube.</string>
     <string name="settings_include_stories_title">Include Stories</string>
     <string name="settings_include_stories_description">Count time spent viewing Stories and apply your current blocking mode and limits.</string>
     <string name="settings_include_stories_note">Currently supported on Instagram, Snapchat, Facebook, and Facebook Lite.</string>

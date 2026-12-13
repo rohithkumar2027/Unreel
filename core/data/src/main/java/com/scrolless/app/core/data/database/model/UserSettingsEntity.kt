@@ -60,6 +60,7 @@ data class UserSettingsEntity(
     @ColumnInfo(name = "except_reels_sent_by_dm", defaultValue = "0") val allowVideosSentByDm: Boolean = false,
     @ColumnInfo(name = "has_seen_background_setup", defaultValue = "0") val hasSeenBackgroundSetup: Boolean = false,
     @ColumnInfo(name = "blocked_hours", defaultValue = "0") val blockedHours: Long = 0L,
+    @ColumnInfo(name = "hide_short_form_tabs", defaultValue = "1") val hideShortFormTabs: Boolean = true,
 )
 
 fun UserSettingsEntity.toBlockingConfig(): BlockingConfig = BlockingConfig(

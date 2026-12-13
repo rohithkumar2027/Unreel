@@ -82,6 +82,7 @@ fun SettingsScreen(modifier: Modifier = Modifier, onNavigateBack: () -> Unit, vi
         onAllowVideosSentByDmChange = viewModel::onAllowVideosSentByDmChange,
         onTimerOverlayEnabledChange = viewModel::onTimerOverlayEnabledChange,
         onIncludeStoriesChange = viewModel::onIncludeStoriesChange,
+        onHideShortFormTabsChange = viewModel::onHideShortFormTabsChange,
         onNavigateBack = onNavigateBack,
     )
 }
@@ -94,6 +95,7 @@ private fun SettingsScreenContent(
     onAllowVideosSentByDmChange: (Boolean) -> Unit,
     onTimerOverlayEnabledChange: (Boolean) -> Unit,
     onIncludeStoriesChange: (Boolean) -> Unit,
+    onHideShortFormTabsChange: (Boolean) -> Unit,
     onNavigateBack: () -> Unit,
 ) {
     val sharedTransitionScope = LocalSharedTransitionScope.current
@@ -164,6 +166,16 @@ private fun SettingsScreenContent(
             Spacer(modifier = Modifier.height(10.dp))
 
             SettingsGroup {
+                SettingsSwitchItem(
+                    title = stringResource(R.string.settings_hide_tabs_title),
+                    description = stringResource(R.string.settings_hide_tabs_description),
+                    note = stringResource(R.string.settings_hide_tabs_note),
+                    checked = uiState.hideShortFormTabs,
+                    onCheckedChange = onHideShortFormTabsChange,
+                )
+
+                SettingsDivider()
+
                 PauseDurationItem(
                     pauseDurationMinutes = uiState.pauseDurationMinutes,
                     onPauseDurationChange = onPauseDurationChange,
@@ -407,6 +419,7 @@ private fun SettingsScreenPreview() {
             onAllowVideosSentByDmChange = {},
             onTimerOverlayEnabledChange = {},
             onIncludeStoriesChange = {},
+            onHideShortFormTabsChange = {},
         )
     }
 }

@@ -145,6 +145,12 @@ abstract class UserSettingsDao : BaseDao<UserSettingsEntity> {
     @Query("UPDATE user_settings SET include_stories = :enabled WHERE id = 1")
     abstract suspend fun setIncludeStories(enabled: Boolean)
 
+    @Query("SELECT hide_short_form_tabs FROM user_settings WHERE id = 1")
+    abstract fun getHideShortFormTabs(): Flow<Boolean>
+
+    @Query("UPDATE user_settings SET hide_short_form_tabs = :hidden WHERE id = 1")
+    abstract suspend fun setHideShortFormTabs(hidden: Boolean)
+
     @Query("SELECT except_reels_sent_by_dm FROM user_settings WHERE id = 1")
     abstract fun getAllowVideosSentByDm(): Flow<Boolean>
 

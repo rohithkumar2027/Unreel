@@ -35,12 +35,14 @@ class SettingsViewModel @Inject constructor(private val userSettingsStore: UserS
         userSettingsStore.getAllowVideosSentByDm(),
         userSettingsStore.getTimerOverlayEnabled(),
         userSettingsStore.getIncludeStories(),
-    ) { pauseDurationMillis, allowVideosSentByDm, timerOverlayEnabled, includeStories ->
+        userSettingsStore.getHideShortFormTabs(),
+    ) { pauseDurationMillis, allowVideosSentByDm, timerOverlayEnabled, includeStories, hideShortFormTabs ->
         SettingsUiState(
             pauseDurationMinutes = (pauseDurationMillis / 60_000L).toInt().coerceIn(1, 60),
             allowVideosSentByDm = allowVideosSentByDm,
             timerOverlayEnabled = timerOverlayEnabled,
             includeStories = includeStories,
+            hideShortFormTabs = hideShortFormTabs,
         )
     }
         .stateIn(
@@ -52,6 +54,12 @@ class SettingsViewModel @Inject constructor(private val userSettingsStore: UserS
     fun onIncludeStoriesChange(enabled: Boolean) {
         viewModelScope.launch {
             userSettingsStore.setIncludeStories(enabled)
+        }
+    }
+
+    fun onHideShortFormTabsChange(hidden: Boolean) {
+        viewModelScope.launch {
+            userSettingsStore.setHideShortFormTabs(hidden)
         }
     }
 
@@ -79,4 +87,5 @@ data class SettingsUiState(
     val pauseDurationMinutes: Int = 5,
     val allowVideosSentByDm: Boolean = false,
     val timerOverlayEnabled: Boolean = true,
+    val hideShortFormTabs: Boolean = true,
 )

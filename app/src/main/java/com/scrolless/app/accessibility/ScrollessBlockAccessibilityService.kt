@@ -40,6 +40,7 @@ import com.scrolless.app.debug.DebugOverlayConfig
 import com.scrolless.app.ui.overlay.BlockedContentOverlayManager
 import com.scrolless.app.ui.overlay.TimerOverlayManager
 import dagger.hilt.android.AndroidEntryPoint
+import java.time.LocalDate
 import javax.inject.Inject
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CancellationException
@@ -150,6 +151,11 @@ class ScrollessBlockAccessibilityService : AccessibilityService() {
             includeStories = { currentIncludeStories },
             currentActivity = { currentActivity },
         )
+    }
+
+    /** Hides the Reels / Shorts tab buttons inside supported apps when the user wants them gone. */
+    private val shortFormTabHider by lazy {
+        ShortFormTabHider(service = this, windowAttached = { isWindowAttachedCoverAllowed })
     }
 
     /**
@@ -280,6 +286,14 @@ class ScrollessBlockAccessibilityService : AccessibilityService() {
             userSettingsStore.getTimerOverlayEnabled().collect { currentTimerOverlayEnabled = it }
         }
 
+        // Show or hide the Reels / Shorts tabs as soon as the user flips the setting.
+        serviceScope.launch {
+            userSettingsStore.getHideShortFormTabs().collect { hidden ->
+                shortFormTabHider.enabled = hidden
+                if (hidden && powerManager.isInteractive) shortFormTabHider.update(currentForegroundBrainRotApp)
+            }
+        }
+
         // Re-detect an open video when the DM preference changes, then apply the new decision.
         serviceScope.launch {
             userSettingsStore.getAllowVideosSentByDm().collect {
@@ -314,6 +328,7 @@ class ScrollessBlockAccessibilityService : AccessibilityService() {
     private fun handleTrackedAppExit(reason: String) {
         // A window cover can outlive tracking while its parent animates away. Screen-off clears it.
         if (!powerManager.isInteractive) blockedContentOverlayManager.hide()
+        shortFormTabHider.hide()
         if (contentSession == null && currentForegroundBrainRotApp == null) {
             return
         }
@@ -363,6 +378,12 @@ class ScrollessBlockAccessibilityService : AccessibilityService() {
             return
         }
 
+        // Scroll events only feed the reel counter; screen detection runs on the window events.
+        if (event.eventType == AccessibilityEvent.TYPE_VIEW_SCROLLED) {
+            onContentScrolled(event)
+            return
+        }
+
         // TYPE_WINDOW_STATE_CHANGED also triggers for dialogs, popups, and keyboards.
         // Only record components ending in "Activity" so transient UI does not overwrite the active screen.
         val className = event.className?.toString()
@@ -380,6 +401,7 @@ class ScrollessBlockAccessibilityService : AccessibilityService() {
         if (scan.trackedAppExited) handleTrackedAppExit("covered app lost foreground")
         val userActiveApp = scan.foregroundApp
         updateForegroundAppState(userActiveApp)
+        shortFormTabHider.update(userActiveApp)
         if (userActiveApp == null && contentSession == null) return
         if (!scan.rootAvailable) {
             validateTrackedAppState("Root node missing")
@@ -439,6 +461,7 @@ class ScrollessBlockAccessibilityService : AccessibilityService() {
         stopPeriodicCheck()
         mainHandler.removeCallbacks(coveredContentCheck)
         blockedContentOverlayManager.hide()
+        shortFormTabHider.hide()
         timerOverlayManager.cleanup()
         serviceScope.cancel()
     }
@@ -479,6 +502,9 @@ class ScrollessBlockAccessibilityService : AccessibilityService() {
         refreshServiceConfig()
 
         startPeriodicCheck()
+
+        // Opening a reel / short counts as watching one.
+        countWatchedReel()
 
         serviceScope.launch {
             // Load timer settings alongside usage so displaying the timer does not add another wait.
@@ -586,6 +612,38 @@ class ScrollessBlockAccessibilityService : AccessibilityService() {
             // Sub-second duration (such as content immediately blocked on enter) does not count as viewed content.
             blockingManager.onExitBlockedContent(finished.startedAtMillis, finished.startedAtMillis)
         }
+    }
+
+    /** Reels / Shorts watched today, shown in the counter pill at the top of the player. */
+    private var reelsWatchedToday = 0
+    private var reelsWatchedDay: LocalDate = LocalDate.now()
+    private var lastReelCountedAtMillis = 0L
+
+    /**
+     * Swiping to the next reel scrolls the full-screen player. Each swipe produces a short burst of
+     * scroll events, so bursts are merged; small scrolling lists (like the comments sheet) are ignored.
+     */
+    private fun onContentScrolled(event: AccessibilityEvent) {
+        val session = viewingSession ?: return
+        if (event.packageName?.toString() != session.app.packageId) return
+        val source = event.source ?: return
+        val sourceBounds = android.graphics.Rect().also(source::getBoundsInScreen)
+        val screenHeight = resources.displayMetrics.heightPixels
+        if (screenHeight <= 0 || sourceBounds.height() < screenHeight * MIN_REEL_PLAYER_HEIGHT_FRACTION) return
+        countWatchedReel()
+    }
+
+    private fun countWatchedReel() {
+        val now = System.currentTimeMillis()
+        if (now - lastReelCountedAtMillis < REEL_SWIPE_DEBOUNCE_MS) return
+        lastReelCountedAtMillis = now
+        val today = LocalDate.now()
+        if (today != reelsWatchedDay) {
+            reelsWatchedDay = today
+            reelsWatchedToday = 0
+        }
+        reelsWatchedToday++
+        timerOverlayManager.setReelCount(reelsWatchedToday)
     }
 
     /** Starts periodic checks to monitor usage limits while content is visible. */
@@ -741,5 +799,11 @@ class ScrollessBlockAccessibilityService : AccessibilityService() {
 
         /** How long after connecting the service will bring the app back if it was waiting. */
         val WAITING_FOR_ACCESSIBILITY_WINDOW = 5.seconds
+
+        /** Scroll events closer together than this belong to the same swipe. */
+        const val REEL_SWIPE_DEBOUNCE_MS = 700L
+
+        /** Only scrolling of a (nearly) full-screen player counts as moving to the next reel. */
+        const val MIN_REEL_PLAYER_HEIGHT_FRACTION = 0.5f
     }
 }

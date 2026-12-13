@@ -52,6 +52,10 @@ interface UserSettingsStore {
     fun getIncludeStories(): Flow<Boolean>
     suspend fun setIncludeStories(enabled: Boolean)
 
+    /** Whether the Reels / Shorts entry points (bottom navigation tabs) are hidden inside supported apps. */
+    fun getHideShortFormTabs(): Flow<Boolean>
+    suspend fun setHideShortFormTabs(hidden: Boolean)
+
     fun getFirstLaunchAt(): Flow<Long>
     fun getFirstLaunchDate(): Flow<LocalDate?>
 
